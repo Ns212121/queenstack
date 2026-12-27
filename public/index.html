@@ -589,7 +589,6 @@ article .session-open svg{flex:none}
 .dispatch{--blue:#11634b;--tint:#fff0cd}
 .bedrock-paper{--blue:#925100;--tint:#ffe7bd}
 .antigravity-paper{--blue:#523bb8;--tint:#e8e4ff}
-.mumbai-paper{--blue:#993327;--tint:#ffdbb9}
 .cloud-paper{--blue:#104da5;--tint:#d7f2ff}
 .cloud-paper .session-question p{font-size:1.05rem;margin-top:1.1em;line-height:1.45}
 .cloud-agenda{margin:0}
@@ -618,21 +617,62 @@ article .session-open svg{flex:none}
  .dispatch-print{width:min(82%,21rem)}
  .dispatch-story{margin-top:1.5rem}
 }
-/* The Goa pass and the open postcard share the same print. */
+/* Both multi-day tickets use a compact date. */
 .goa-pass .date,.mumbai-pass .date{font-size:12.9cqw;top:62.5%;letter-spacing:-.07em}
-.goa-pass .kind,.mumbai-pass .kind{color:#923523}
+/* Mumbai takes the form of an audio pass. Use the same artwork at both sizes. */
+.mumbai-pass .face{background:linear-gradient(150deg,#222f57,#0a1128 25%,#0a1128 63%,#1c294a);color:#f4f7ff;box-shadow:inset 0 0 0 .35cqw #bbc7fa69,0 .55cqw 0 #02091a,0 1.4cqw 1cqw #0a112823,0 5cqw 8cqw #151b3f38}
+.mumbai-pass .face:after{opacity:.027}
+.mumbai-pass .brand img,.mumbai-pass .ticket-brand,.mumbai-pass .barcode,.mumbai-paper .session-bottom img{filter:brightness(0) invert(1)}
+.mumbai-pass .poster{border-radius:0;left:0;top:19%;width:100%}
+.mumbai-pass .poster:after{background-color:#a5ffe4;right:6%}
+.mumbai-pass .date,.mumbai-pass .kind,.mumbai-paper h2 span{color:#9dfae3}
+.mumbai-pass .kind,.frequency-tag{display:flex;align-items:center;gap:.56em}
+.mumbai-pass .kind:before,.frequency-tag:before{content:"";height:1.1em;width:1.15em;background:currentColor;clip-path:polygon(0 36%,11% 36%,11% 65%,0 65%,0 36%,22% 36%,22% 14%,34% 14%,34% 87%,22% 87%,22% 36%,44% 36%,44% 0,56% 0,56% 100%,44% 100%,44% 36%,66% 36%,66% 19%,78% 19%,78% 76%,66% 76%,66% 36%,89% 36%,89% 29%,100% 29%,100% 69%,89% 69%,89% 36%)}
+.mumbai-pass .stub .place{color:inherit}
+.mumbai-pass .line{border-color:#9eb0d677}
+.mumbai-pass .barcode{opacity:.82}
+.sound-print{display:block;position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:5/3;overflow:hidden;background:#0a1128;text-align:left}
+.sound-print>img{display:block;width:100%;height:100%;object-fit:cover}
+.sound-print>span{position:absolute;left:7.5%;top:31%;font:700 9.3cqw/.99 var(--display);letter-spacing:-.073em;color:#fff}
+.sound-print b{color:#9dfae3;display:block}
+html:not(.running) .sound-print{border-radius:.8em}
+.mumbai-paper{--blue:#9dfae3;--trim:#0a1128;color:#f4f7ff}
+.mumbai-paper:before{opacity:.022}
+.frequency{isolation:isolate;position:relative;overflow:hidden;background:#0a1128}
+.frequency .session-small{z-index:1}
+.frequency .session-heading{width:min(calc(100% - 2 * var(--pad)),80rem);margin:auto;padding:clamp(6.7rem,9vw,9rem) 0 clamp(2.1rem,3.2vw,4rem)}
+.frequency-tag{font:700 clamp(.87rem,1.08vw,1.1rem)/1.3 "DM Sans",sans-serif;color:var(--blue)}
+.frequency h2{font:700 clamp(3.6rem,6.8vw,7rem)/.94 var(--display);letter-spacing:-.074em;margin:.2em 0 .25em}
+.frequency p{color:#d4dafa;font-size:clamp(1rem,1.3vw,1.4rem);letter-spacing:-.02em;line-height:1.45}
+.frequency-art{position:absolute;top:0;bottom:0;right:max(0px,calc(50% - 47rem));width:min(68vw,67rem);height:100%;z-index:-1;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent 16%,black 46%)}
+.mumbai-paper .session-program,.mumbai-paper .session-bottom{border-color:#a3bbff39}
+.mumbai-paper .mumbai{grid-template-columns:39% 1fr;gap:7%;padding-block:clamp(2rem,3.6vw,4rem)}
+.mumbai-paper .mumbai p{color:#d3daf0;font-size:clamp(1rem,1.27vw,1.35rem);line-height:1.5;margin-top:.8em}
+.mumbai-paper .mumbai h3{font-size:clamp(2.1rem,3.35vw,3.75rem)}
+.mumbai-paper .episode{box-shadow:0 0 0 1px #bac8ff5c,0 16px 60px -24px #020613}
+.mumbai-paper .episode-play{background:#adffe8;color:#091228;border:0}
+.mumbai-paper .episode-cover:is(:hover,:focus-visible) .episode-play{background:white}
+.mumbai-paper .session-question a:hover{text-decoration-color:currentColor}
+.mumbai-paper .session-bottom img{opacity:.5}
+@media(max-width:740px){
+  .frequency .session-heading{padding-top:6.15rem;padding-bottom:1.75rem}
+  .frequency-art{width:84%;right:-10%;height:73%;top:15%;object-position:right center;mask-image:linear-gradient(90deg,transparent 24%,black 59%)}
+  .frequency h2{font-size:clamp(2.4rem,10.35vw,4.3rem);margin:.44em 0 .5em}
+  .frequency p{max-width:58%;font-size:1rem}
+  .mumbai-paper .mumbai{display:flex;flex-direction:column-reverse;gap:1.7rem;align-items:stretch;padding-block:1.5rem}
+  .mumbai-paper .episode{margin:0}
+}
 #goa .where,#mumbai .where{color:var(--color)}
 #goa .where span,#mumbai .where span{color:var(--ink)}
-.goa-paper{--blue:#973321}
 .coast{min-height:calc(100svh - 5rem);padding:clamp(6.6rem,12svh,10rem) var(--pad) clamp(2.3rem,6svh,5rem);display:grid;place-items:center}
-.postcard{margin:auto;width:min(100%,58rem,86svh);background:#fffcf2;padding:clamp(.5rem,1.05vw,1rem);box-shadow:0 1px 1px #543d2940,0 20px 42px -18px #49231966;transform:rotate(-2deg);isolation:isolate}
+.postcard{margin:auto;width:min(100%,58rem,86svh);padding:clamp(.5rem,1.05vw,1rem);background:#fffaeb;box-shadow:0 1px 2px #46231539,0 8px 16px -10px #3820184a,0 34px 65px -29px #24413061;position:relative;transform:rotate(-2deg);isolation:isolate}
 .coast-print{display:block;position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;aspect-ratio:1200/740}
 .coast-print:after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;background:url(assets/pulp.webp);opacity:.21;pointer-events:none}
 .coast-print>img{width:100%;height:auto}
 .goa-lettering{position:absolute;left:6%;top:11%;font:italic bold 23cqw/.94 Georgia,serif;letter-spacing:-.087em;color:#4a1329;transform:rotate(-6deg);text-align:center}
 .goa-lettering span{font:700 3.75cqw/1.3 var(--display);display:block;text-transform:uppercase;letter-spacing:.095em}
-.postmark{position:absolute;right:3.5%;bottom:6%;width:17%;padding:1.5%;transform:rotate(8deg);outline:.35cqw dashed #ffe6bc;outline-offset:.4cqw;background:#2d2133}
-.postmark img{display:block;width:100%;height:auto}
+.postmark{position:absolute;right:3.5%;bottom:6%;width:17%;padding:1.05%;transform:rotate(8deg);background:#fff9e7;box-shadow:0 .4cqw .8cqw #1c233f4f}
+.postmark img{display:block;width:100%;height:auto;background:#242332;padding:7%}
 .postcard figcaption{display:grid;grid-template-columns:auto 1fr;gap:clamp(1rem,2.45vw,2.25rem);padding:clamp(1.15rem,2.25vw,2rem) 3% clamp(.8rem,1.45vw,1.4rem);font-size:clamp(1rem,1.25vw,1.25rem);letter-spacing:-.024em;line-height:1.4;color:#514438;text-wrap:pretty}
 .postcard figcaption p+p{border-left:1px solid #d8cbb8;padding-left:clamp(1rem,2.45vw,2.25rem)}
 .postcard figcaption :is(strong,a){display:block;margin-bottom:.12em;font:700 1.22em/1.2 var(--display);letter-spacing:-.045em;color:var(--ink)}
@@ -642,6 +682,27 @@ article .session-open svg{flex:none}
   .postcard{transform:rotate(-1.25deg)}
   .postcard figcaption{grid-template-columns:1fr;gap:.8rem;padding:1.05rem 4% .9rem}
   .postcard figcaption p+p{padding:.85rem 0 0;border:0;border-top:1px solid #d8cbb8}
+}
+/* Goa is a mailed print with an ink cancellation and airmail borders. */
+.goa-pass .face{background:linear-gradient(136deg,#fffdf1,#fff5da 65%,#f6e6bf);color:#174342}
+.goa-pass .face:after{opacity:.085}
+.goa-pass .kind{color:#9d392f}
+.goa-pass .poster{border-radius:.7cqw;box-shadow:0 0 0 1cqw #fffefe,0 .6cqw 1.8cqw #70432d3d}
+.goa-pass .line{font-size:2.4cqw;height:1.5cqw;border:none;background:var(--mail-stripe);top:76%}
+.goa-pass .line:before,.goa-pass .line:after{top:-2.25cqw}
+.goa-pass .place{color:#244a48}
+.goa-pass .face,.goa-paper{--mail-stripe:repeating-linear-gradient(120deg,#b63e31 0 .85em,transparent .85em 1.45em,#20665e 1.45em 2.3em,transparent 2.3em 2.9em)}
+.goa-paper{--blue:#9b3929;--trim:#eef0e4;color:#143e3c;background:radial-gradient(ellipse at 45% 9%,#fff9eb,#edf0dd 61%,#c8dfd6)}
+.goa-paper:before{opacity:.085}
+.goa-paper .session-bottom{border-color:#23575342}
+.postcard:after{content:"";position:absolute;inset:auto 0 0;height:clamp(5px,.65vw,10px);background:var(--mail-stripe);font-size:clamp(13px,1.5vw,23px)}
+.postcard figcaption strong{color:#174342}
+.postmark:before{content:"";position:absolute;inset:-.6cqw;z-index:-1;background:radial-gradient(circle at center,#fff9e7 .71cqw,transparent .76cqw) 0 0/1.72cqw 1.72cqw round}
+.cancellation{position:absolute;bottom:5%;left:4.2%;width:29%;color:#472133;transform:rotate(-10deg);opacity:.86;mix-blend-mode:multiply}
+.goa-pass .cancellation{display:none}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .postcard{transition:transform .42s cubic-bezier(.17,.76,.34,1)}
+  .postcard:hover{transform:rotate(-.6deg) translateY(-3px)}
 }
 /* Layers placed above the active story only while its transition is running. */
 .portal>*{position:absolute;pointer-events:none;will-change:transform,opacity}
@@ -722,7 +783,7 @@ article .session-open svg{flex:none}
         <button data-event="gemini" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Inside the session <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
       </article>
       <!-- https://devcon.org/en/past-events/ -->
-      <article id="mumbai" data-poster="mumbai" data-colour="#a53520" data-paper="#ffdfbe" data-type="Beyond campus">
+      <article id="mumbai" data-poster="mumbai" data-colour="#1b3978" data-paper="#c9d9ff" data-type="Podcast">
         <div class="where"><time datetime="2026-11-03">3</time>–<time datetime="2026-11-06">6 November</time><span>Mumbai, India</span></div>
         <h3>Devcon 8<br> Mumbai</h3>
         <p>Two weeks after Road to Devcon at GIFT City, Nikhil represented Queen’s in Mumbai and recorded <strong>Beyond Blockchain</strong> with Mati Gallardo and Rakshita Philip.</p>
@@ -735,7 +796,7 @@ article .session-open svg{flex:none}
         <p>As campus ambassadors, we shared the DevFest programme with classmates at Queen’s, then headed to Gandhinagar to explore cloud computing and AI.</p>
         <button data-event="devfest" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Inside the festival <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
       </article>
-      <article id="goa" data-poster="goa" data-colour="#963423" data-paper="#ffdec1" data-type="Beyond campus">
+      <article id="goa" data-poster="goa" data-colour="#994031" data-paper="#ffe3bf" data-type="Postcard">
         <div class="where"><time datetime="2026-10-27">27</time>–<time datetime="2026-10-31">31 October</time><span>Goa, India</span></div>
         <h3>Hacker House<br> Goa</h3>
         <p><strong>Nikhil Saraf</strong> spent five days in Goa representing Queen’s University Belfast, GIFT City at Hacker House.</p>
@@ -946,16 +1007,14 @@ article .session-open svg{flex:none}
     </section>
     <div class="session-bottom"><button type="button" class="session-return"><span aria-hidden="true">←</span> Back to Queenstack</button><img src="assets/bars.svg" alt=""></div>
   </div>
-  <div class="session-paper dispatch mumbai-paper" hidden tabindex="0" role="region" aria-label="Devcon 8 Mumbai podcast">
-    <header class="dispatch-head">
+  <div class="session-paper mumbai-paper" hidden tabindex="0" role="region" aria-label="Devcon 8 Mumbai podcast">
+    <header class="frequency">
       <div class="session-small"><img src="assets/queenstack-mark.svg" alt="">Queenstack Community</div>
-      <div class="dispatch-wrap">
-        <div class="session-heading">
-          <div class="dispatch-type">Beyond campus · <time datetime="2026-11-03">3</time>–<time datetime="2026-11-06">6 November 2026</time></div>
-          <h2 id="mumbai-title">Devcon 8<br>Mumbai</h2>
-          <p>Jio World Centre, Mumbai</p>
-        </div>
-        <div class="dispatch-print"><img src="assets/mumbai.svg" width="800" height="480" alt=""></div>
+      <img class="frequency-art" src="assets/mumbai.svg" width="800" height="480" alt="" fetchpriority="low">
+      <div class="session-heading">
+        <div class="frequency-tag">Podcast</div>
+        <h2 id="mumbai-title">Devcon 8<br><span>Mumbai</span></h2>
+        <p><time datetime="2026-11-03">3</time>–<time datetime="2026-11-06">6 November 2026</time><br>Jio World Centre, Mumbai</p>
       </div>
     </header>
     <!-- The same episode is available from Road to Devcon. -->
@@ -1070,6 +1129,15 @@ article .session-open svg{flex:none}
           <img src="assets/goa-coast.svg" width="1200" height="740" alt="">
           <span class="goa-lettering"><span>Hacker House</span> Goa</span>
           <span class="postmark"><img src="assets/hacker-house-goa.png" width="699" height="614" alt=""></span>
+          <svg class="cancellation" viewBox="0 0 270 154" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+            <circle cx="77" cy="77" r="71"/><circle cx="77" cy="77" r="62" stroke-width="1.8"/>
+            <path d="M16 61h122M16 95h122M145 48c32 4 54-21 82-12s27 9 43 6M147 67c32 4 53-21 81-12s27 9 42 6M147 86c32 4 53-21 81-12s27 9 42 6M144 105c32 4 54-21 82-12s27 9 44 6"/>
+            <g text-anchor="middle" fill="currentColor" font-family="Arial,sans-serif" font-weight="bold" stroke="none">
+              <text x="80" y="51" font-size="23" letter-spacing="6">GOA</text>
+              <text x="77" y="85" font-size="18">31 OCT 2026</text>
+              <text x="79" y="119" font-size="16" letter-spacing="4">INDIA</text>
+            </g>
+          </svg>
         </span></h2>
         <figcaption>
           <p><strong>Goa, India</strong><time datetime="2026-10-27">27</time>–<time datetime="2026-10-31">31 October 2026</time></p>
@@ -1161,7 +1229,16 @@ stories.forEach((article,i)=>{
     '<div class="line"></div><div class="stub"><span class="place">'+place.toUpperCase()+'</span><span>CHAPTER 2026</span></div>'+
     '<div class="barcode"></div></div></div>';
   set(article,'--color',colour);
-  const art=poster==='goa'?$('#goa-title .coast-print').cloneNode(true):new Image();
+  let art;
+  if(poster==='goa')art=$('#goa-title .coast-print').cloneNode(true);
+  else if(poster==='mumbai'){
+    art=document.createElement('span');
+    art.className='sound-print';
+    const coverArt=$('.frequency-art').cloneNode();
+    coverArt.removeAttribute('class');
+    art.innerHTML='<span>Devcon 8<b>Mumbai</b></span>';
+    art.prepend(coverArt);
+  }else art=new Image();
   if(art instanceof HTMLImageElement){
     art.fetchPriority='low';
     art.src='assets/'+poster+'.svg';
@@ -1292,14 +1369,14 @@ function animateSession(back){
     });
   }else if(currentKey==='mumbai'){
     // Two curtains open into the episode. The same sequence reverses on close.
-    const top=add('portal-screen',{background:'#f19a65',bottom:'50%'});
-    const bottom=add('portal-screen',{background:'#4a2447',top:'50%'});
+    const top=add('portal-screen',{background:'#192e60',bottom:'50%'});
+    const bottom=add('portal-screen',{background:'#0a1128',top:'50%'});
     for(const [i,curtain] of [top,bottom].entries()){
       const sign=i?1:-1;
       run(curtain,[{transform:tr(0,sign*h*.54)},{transform:tr(0,0),offset:.36},{transform:tr(0,0),offset:.49},{transform:tr(0,sign*h*.54)}],0,830);
     }
     fade(paper,315,388);
-    run(paper.querySelector('.dispatch-print'),moves('translateY(16%) rotate(-4deg) scale(.92)','translateY(0) rotate(4deg) scale(1)'),360,955,out);
+    run(paper.querySelector('.frequency-art'),moves('translateX(8%) scale(.84)','none'),366,970,out);
   }else if(currentKey==='cloud'){
     // A bank of soft, overlapping circles rises like the poster's cloud.
     const sky=sheet('#1464c6');
@@ -1365,6 +1442,12 @@ function animateSession(back){
     fade(paper,300,764);
     fade(post,615,944);
     fade(post.querySelector('figcaption'),717,1060);
+    // An ink impression lands after the printed side has turned over.
+    run(post.querySelector('.cancellation'),[
+      {transform:'rotate(-18deg) scale(1.65)',opacity:0},
+      {transform:'rotate(-10deg) scale(.95)',opacity:.92,offset:.66},
+      {transform:'rotate(-10deg) scale(1)',opacity:.86}
+    ],864,1114,out);
   }
   const order=paper.querySelectorAll('.session-heading,.session-kicker,.session-names span,.session-people p,.session-program');
   order.forEach((node,i)=>{
@@ -1416,6 +1499,9 @@ function enterSession(trigger,remember=true){
   // A single player preserves the original #devcon-podcast bookmark and speaker links.
   if((key==='mumbai'||key==='devcon')&&podcast.parentElement!==paper){
     paper.insertBefore(podcast,paper.querySelector('.session-bottom'));
+  }
+  if(key==='mumbai'||key==='devcon'){
+    $('#episode-title').innerHTML=key==='mumbai'?'Beyond <span>Blockchain</span>':'From GIFT City<br>to <span>Mumbai</span>';
   }
   for(const panel of Object.values(panels))panel.hidden=panel!==paper;
   session.setAttribute('aria-labelledby',key+'-title');
