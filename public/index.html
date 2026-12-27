@@ -108,6 +108,9 @@ small a{color:inherit;text-underline-offset:.16em}
 .running h1{left:50%;translate:-50% -50%;top:var(--logo-y)}
 .running #opening p{left:50%;translate:-50% -50%;width:min(69%,48em);top:var(--line-y)}
 .running .scroll{position:absolute;display:flex;flex-direction:column;align-items:center;top:auto;bottom:4.8%;left:50%;translate:-50% 0;gap:.85rem;font-weight:700;font-size:.71rem;text-transform:uppercase;letter-spacing:.15em;line-height:1.35;color:var(--secondary)}
+.scroll{font-family:inherit;background:transparent;border:0;min-height:44px;padding:5px 14px;cursor:pointer;z-index:4}
+.scroll:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:.5rem}
+@media(hover:hover){.scroll:hover{color:var(--red)}}
 .scroll i{display:block;position:relative;height:clamp(1.25rem,4.6vh,3.5rem);width:2px;overflow:hidden;background:var(--line);border-radius:3px}
 .scroll i:after{content:"";background:var(--red);position:absolute;inset:0;animation:slide 1.85s cubic-bezier(.63,0,.32,1) infinite}
 @keyframes slide{0%{transform:translateY(-100%)}70%,100%{transform:translateY(100%)}}
@@ -489,6 +492,7 @@ html.reading-session{overflow:hidden;overscroll-behavior:none}
 .print{position:absolute;inset:0;background:white;border:clamp(4px,.65cqw,8px) solid white;box-shadow:0 2px 3px #36261a18,0 10px 23px -7px #31200a45;border-radius:clamp(8px,1.45cqw,18px);overflow:hidden;isolation:isolate;transform:rotate(var(--lean,2.5deg)) scale(.91);opacity:.68;transition:opacity .44s,transform .56s cubic-bezier(.17,.78,.23,1)}
 .negative.past{--lean:-2.5deg}
 .negative.current .print{opacity:1;transform:none}
+.print img[data-src]{visibility:hidden}
 .print img{width:100%;height:100%;object-fit:cover;transform-origin:var(--focus,50% 50%);transform:scale(var(--zoom,1));filter:var(--tone,brightness(1.035) contrast(1.065) saturate(1.09))}
 .negative[data-photo="136"]{--zoom:1.065;--focus:82% 77%;--tone:brightness(1.045) contrast(1.095) saturate(1.12)}
 .negative[data-photo="16"]{--zoom:1.23;--focus:66% 91%}
@@ -747,6 +751,13 @@ html:not(.running) .sound-print{border-radius:.8em}
 .portal .foldover img{width:100%;height:100%;position:static;object-fit:contain}
 .portal .foldover:first-of-type{background:#49253f}
 
+/* Only step down decorative effects if the device repeatedly misses frames. */
+html.light-motion :is(#lid,#strap,.link,.title-art,.decal .drift,.session-names span){filter:none}
+html.light-motion .glint{display:none}
+html.light-motion .face{box-shadow:0 0 0 1px #4529131f,0 .5cqw .12cqw #cb3d28,0 2cqw 3.2cqw #391c1321}
+html.light-motion .slip{filter:drop-shadow(0 .9cqw .6cqw #62241438)}
+html.light-motion #gemini-session[open] .session-art{animation:none}
+html.light-motion.running article.showing{animation:none}
 </style>
 
 </head>
@@ -759,7 +770,7 @@ html:not(.running) .sound-print{border-radius:.8em}
       <h1><span class="title-art"><picture><source media="(max-width: 650px)" srcset="assets/queenstack-3d-type-sm.webp"><img src="assets/queenstack-3d-type.webp" width="3075" height="510" alt="Queenstack Community" fetchpriority="high"></picture></span></h1>
       <p>A student-led initiative at <strong>Queen’s University Belfast, GIFT City</strong></p>
     </header>
-    <div class="scroll" aria-hidden="true"><span>Scroll into 2027</span><i></i></div>
+    <button class="scroll" type="button" aria-controls="work"><span>Explore events</span><i aria-hidden="true"></i></button>
     <div id="lid" class="rig" aria-hidden="true">
       <picture><source media="(max-width: 650px)" srcset="assets/aluminium-sm.webp"><img src="assets/aluminium.webp" width="2400" height="1800" alt="" decoding="async"></picture>
     </div>
@@ -1033,7 +1044,7 @@ html:not(.running) .sound-print{border-radius:.8em}
       </div>
       <div class="episode">
         <button class="episode-cover" type="button" aria-label="Play Beyond Blockchain: BNB Chain, Web3 &amp; On-Chain Art on this page">
-          <img class="episode-image" width="1280" height="720" loading="lazy" decoding="async" data-src="assets/devcon-podcast.png" alt="">
+          <img class="episode-image" width="1280" height="720" loading="lazy" decoding="async" data-src="assets/devcon-podcast.webp" alt="">
           <span class="episode-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.94c0-1.07 1.16-1.74 2.08-1.2l12 7.04a1.4 1.4 0 0 1 0 2.44l-12 7.04A1.39 1.39 0 0 1 7 19.06Z"/></svg>8:35</span>
         </button>
       </div>
@@ -1197,6 +1208,7 @@ const stories=[...archive.querySelectorAll('article')];
 const starts=story=>story.querySelector('.where time').dateTime;
 stories.sort((a,b)=>starts(b).localeCompare(starts(a)));
 archive.append(...stories);
+let lightMotion=false;
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 const narrow=matchMedia('(max-aspect-ratio:11/10),(max-width:760px)');
 const {sin,cos,PI,min,max,abs}=Math;
@@ -1517,6 +1529,7 @@ function resetPodcast(){
 function positionRecap(){
   if(sessionHash.endsWith('-gallery')){
     const gallery=paper.querySelector('.recap');
+    photoGalleries.get(paper)?.start();
     paper.scrollTop=Math.max(0,gallery.offsetTop-Math.max(24,(paper.clientHeight-gallery.offsetHeight)/2));
   }else{
     paper.scrollTop=sessionHash==='#devcon-podcast'?paper.scrollHeight:0;
@@ -1548,16 +1561,15 @@ function enterSession(trigger,remember=true){
   archiveTravel=active?travel:0;
   if(remember)history.pushState({queenstackSession:true},'',sessionHash);
   root.classList.add('reading-session');
-  // Activate the selected event only. In particular, keep photo URLs off
-  // the critical path even in browsers that eagerly load hidden images.
-  for(const image of paper.querySelectorAll('img[data-src]')){
-    image.src=image.dataset.src;
-    image.removeAttribute('data-src');
+  const episodeImage=paper.querySelector('.episode-image[data-src]');
+  if(episodeImage){
+    episodeImage.src=episodeImage.dataset.src;
+    episodeImage.removeAttribute('data-src');
   }
   const gallery=paper.querySelector('.recap');
   if(gallery && !photoGalleries.has(paper))photoGalleries.set(paper,mountGallery(gallery));
   session.showModal();
-  photoGalleries.get(paper)?.();
+  photoGalleries.get(paper)?.reset();
   positionRecap();
   $('.session-close').focus({preventScroll:true});
   animateSession(false).then(()=>{if(id===transitionId)stopEffects()});
@@ -1579,13 +1591,11 @@ async function exitSession(){
   session.inert=true;
   root.classList.remove('reading-session');
   restoreArchivePosition();
-  // Resync the scene immediately if the browser followed the underlying hash.
-  resize();
+  // Preserve the existing measured stage. Re-evaluate after history restoration
+  // without re-reading all the article heights twice on every close.
+  schedule();
   requestAnimationFrame(()=>{
-    if(closing&&transitionId===id){
-      restoreArchivePosition();
-      if(active)resize();
-    }
+    if(closing&&transitionId===id)restoreArchivePosition();
   });
   if(opener?.isConnected&&!opener.disabled)opener.focus({preventScroll:true});
   try{await animateSession(true)}
@@ -1605,6 +1615,7 @@ $('.session-close').addEventListener('click',returnToArchive);
 document.querySelectorAll('.session-return').forEach(btn=>btn.addEventListener('click',returnToArchive));
 session.addEventListener('cancel',e=>{e.preventDefault();returnToArchive()});
 const photoGalleries=new Map();
+const phoneMedia=matchMedia('(max-width:650px)');
 function mountGallery(gallery){
   // Loop only the edges. These clones share decoded images with the main gallery.
   const reel=gallery.querySelector('.frames'),shots=Array.from(reel.children);
@@ -1618,34 +1629,72 @@ function mountGallery(gallery){
   reel.prepend(...shots.slice(-3).map(edgeCopy));
   reel.append(...shots.slice(0,3).map(edgeCopy));
   const strip=Array.from(reel.children);
-  let photoIndex=0,focusedShot,frameRequest=0,settleTimer,destination=null;
-  // Measure once per layout, never between class changes during a swipe.
+  const pictures=strip.map(shot=>shot.querySelector('img'));
+  let photoIndex=0,focusIndex=-1,frameRequest=0,settleTimer,destination=null;
+  let warm=false,observer,halfWidth=0;
   const centers=new Map();
   const centerOf=node=>centers.get(node);
+
+  // Keep the visible photos and one swipe in either direction ready. A narrow
+  // screen needs just three frames. Wider displays can show more at the edges.
+  function loadAround(index){
+    if(!warm||index<0)return;
+    const center=centerOf(strip[index]);
+    for(let i=0;i<strip.length;i++){
+      if(Math.abs(i-index)>1 && Math.abs(centerOf(strip[i])-center)>halfWidth*1.65)continue;
+      const image=pictures[i],source=image.dataset.src;
+      if(!source)continue;
+      image.loading='eager';
+      image.fetchPriority=i===index?'auto':'low';
+      if(phoneMedia.matches){
+        image.addEventListener('error',()=>{image.src=source},{once:true});
+        image.src=source.replace('assets/','assets/mobile/');
+      }else image.src=source;
+      image.removeAttribute('data-src');
+    }
+  }
+  function start(){
+    if(warm)return;
+    warm=true;
+    observer?.disconnect();
+    loadAround(focusIndex);
+  }
+  if('IntersectionObserver' in window){
+    observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting))start();
+    },{root:gallery.closest('.session-paper'),rootMargin:'560px 0px'});
+    observer.observe(gallery);
+  }else start();
+
   function nearest(){
-    const center=reel.scrollLeft+reel.clientWidth/2;
+    const center=reel.scrollLeft+halfWidth;
     return strip.reduce((a,b)=>Math.abs(centerOf(a)-center)<Math.abs(centerOf(b)-center)?a:b);
   }
   function describeFrame(node){
-    if(node===focusedShot)return;
+    const next=strip.indexOf(node);
+    if(next===focusIndex)return;
     const index=Number(node.dataset.num);
-    const focusIndex=strip.indexOf(node);
-    strip.forEach((shot,i)=>{
-      shot.classList.toggle('current',node===shot);
-      shot.classList.toggle('past',i<focusIndex);
-    });
-    if(!focusedShot||photoIndex!==index){
-      caption.textContent=shots[index].querySelector('img').alt;
+    if(focusIndex>=0)strip[focusIndex].classList.remove('current');
+    // Only update the frames crossed on this swipe, not the entire strip.
+    for(let i=Math.max(0,Math.min(focusIndex,next));i<Math.max(focusIndex,next);i++){
+      strip[i].classList.toggle('past',i<next);
+    }
+    node.classList.add('current');
+    if(focusIndex<0||photoIndex!==index){
+      caption.textContent=pictures[next].alt;
       counter.textContent=String(index+1).padStart(2,'0');
-      if(!still.matches)caption.animate?.([{opacity:.15,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240});
+      if(!still.matches&&!lightMotion)caption.animate?.([{opacity:.15,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:190});
     }
     photoIndex=index;
-    focusedShot=node;
+    focusIndex=next;
+    loadAround(next);
   }
   function placeShot(node,smooth=false){
-    if(!node||!reel.clientWidth)return;
-    const left=centerOf(node)-reel.clientWidth/2;
+    if(!node||!halfWidth)return;
+    const left=centerOf(node)-halfWidth;
     if(smooth&&!still.matches&&Math.abs(reel.scrollLeft-left)>1){
+      start();
+      loadAround(strip.indexOf(node));
       destination=node;
       reel.scrollTo({left,behavior:'smooth'});
     }else{
@@ -1656,12 +1705,14 @@ function mountGallery(gallery){
   }
   function resetGallery(){
     clearTimeout(settleTimer);
-    if(!reel.clientWidth)return;
+    halfWidth=reel.clientWidth/2;
+    if(!halfWidth)return;
     for(const shot of strip)centers.set(shot,shot.offsetLeft+shot.offsetWidth/2);
     placeShot(shots[photoIndex]);
+    loadAround(focusIndex);
   }
   function finishSwipe(){
-    if(!reel.clientWidth)return;
+    if(!halfWidth||!session.open||!paper.contains(gallery))return;
     destination=null;
     const node=nearest();
     describeFrame(node);
@@ -1670,7 +1721,7 @@ function mountGallery(gallery){
   reel.addEventListener('scroll',()=>{
     if(!frameRequest)frameRequest=requestAnimationFrame(()=>{
       frameRequest=0;
-      if(reel.clientWidth)describeFrame(nearest());
+      if(halfWidth&&session.open&&paper.contains(gallery))describeFrame(nearest());
     });
     if(!('onscrollend' in reel)){
       clearTimeout(settleTimer);
@@ -1678,7 +1729,7 @@ function mountGallery(gallery){
     }
   },{passive:true});
   reel.addEventListener('scrollend',()=>{
-    if(destination&&Math.abs(centerOf(destination)-reel.clientWidth/2-reel.scrollLeft)>2)return;
+    if(destination&&Math.abs(centerOf(destination)-halfWidth-reel.scrollLeft)>2)return;
     finishSwipe();
   });
   for(const event of ['pointerdown','wheel','touchstart'])reel.addEventListener(event,()=>{destination=null},{passive:true});
@@ -1696,10 +1747,10 @@ function mountGallery(gallery){
   });
   reel.addEventListener('click',event=>{
     const frame=event.target.closest('.negative');
-    if(frame&&frame!==focusedShot)placeShot(frame,true);
+    if(frame&&frame!==strip[focusIndex])placeShot(frame,true);
   });
   new ResizeObserver(resetGallery).observe(reel);
-  return resetGallery;
+  return {reset:resetGallery,start};
 }
 
 function measure(){
@@ -1850,11 +1901,11 @@ function drawLaptop(t){
 function positionPass(pass,x,y,w,r,flip,glint=100,lean=0){
   move(pass,tr(x-wideCard/2,y-wideCard/1.408)+rot(r)+' scale('+w/wideCard+')');
   // Keep the badge flip, but avoid projecting every incoming ticket into 3D on phones.
-  if(compactFx.matches && pass!==cover)lean=0;
+  if((compactFx.matches||lightMotion) && pass!==cover)lean=0;
   move(pass.firstElementChild,flip||abs(lean)>.001?
     'perspective('+(wideCard*4.3)+'px) rotateX('+lean+'deg) rotateY('+flip+'deg)':'none');
   // Updating an inherited property on a ticket used to restyle the whole subtree.
-  if(!compactFx.matches && pass.glint!==glint){
+  if(!lightMotion && !compactFx.matches && pass.glint!==glint){
     pass.shine.style.transform='translateX('+(-.615385*glint)+'%)';
     pass.glint=glint;
   }
@@ -1920,6 +1971,9 @@ function drawArchive(t,lead){
   }
   visible(cover,clip&&flip<.5?1:0);
   if(clip&&flip<.5)positionPass(cover,midX,midY,midW,midR,-180*flip,mix(129,-30,ease(t,3.45,4.74)),8*pulse(turnPage));
+  // During the lanyard zoom the cover is the only visible ticket.
+  // On reverse scrubs, clear the outgoing cards once before skipping their loop.
+  if(t<4.64 && lastScene>=0 && lastScene<4.64)return;
   visible(meta,ease(t,4.68,5.08)*(1-out));
   let peak=0,current=0;
   for(let i=last;i>=0;i--){
@@ -1931,7 +1985,7 @@ function drawArchive(t,lead){
   visible(wash,peak*peak*.68);
   // Walking from the back keeps a running depth without slicing arrays.
   // Retain the upper part of the stack. The complete set spreads out in the finale.
-  const depthLimit=compactFx.matches?2:3;
+  const depthLimit=compactFx.matches||lightMotion?2:3;
   let behind=0;
   for(let i=last;i>=0;i--){
     const a=stories[i],pass=passes[i];
@@ -1995,7 +2049,7 @@ function draw(clock){
   // Use native scroll progress for touch, keyboard jumps and fast wheels.
   // Cap the fine-pointer easing tail in CSS pixels, including on tall displays.
   const gap=abs(delta)*H;
-  p=remeasure||coarse.matches||gap>140||gap<.75 ? target :
+  p=remeasure||lightMotion||coarse.matches||gap>140||gap<.75 ? target :
     target-Math.sign(delta)*min(32/H,abs(delta)*Math.exp(-dt/24));
   let tracking=false;
   if(p<.72){
@@ -2027,7 +2081,34 @@ function appear(){
 }
 function schedule(){if(!queued)queued=requestAnimationFrame(draw)}
 function resize(){refreshNeeded=true;schedule()}
-window.addEventListener('scroll',()=>{if(active&&!session.open)schedule()},{passive:true});
+// Sample actual consecutive frames during scroll. Slow wheel events by
+// themselves must not be mistaken for missed frames. No idle polling.
+let sampleFrame=0,slowFrames=0,lastInput=0;
+function checkPacing(start){
+  sampleFrame=requestAnimationFrame(now=>{
+    sampleFrame=0;
+    if(document.hidden||!active||session.open||still.matches)return;
+    const elapsed=now-start;
+    if(elapsed>0 && elapsed<500){
+      slowFrames=elapsed>32?slowFrames+1:Math.max(0,slowFrames-1);
+      if(slowFrames>=4){
+        lightMotion=true;
+        root.classList.add('light-motion');
+        lastScene=-1;
+        schedule();
+      }
+    }
+  });
+}
+window.addEventListener('scroll',()=>{
+  if(!active||session.open)return;
+  schedule();
+  if(lightMotion||sampleFrame||document.hidden)return;
+  const now=performance.now();
+  if(now-lastInput>400)slowFrames=0;
+  lastInput=now;
+  sampleFrame=requestAnimationFrame(checkPacing);
+},{passive:true});
 // The address bar changes innerHeight during a mobile swipe, even when the
 // stage (100svh) did not resize. Read the stories only on real size changes.
 const stageObserver=new ResizeObserver(([entry])=>{
@@ -2089,6 +2170,29 @@ function goToLandmark() {
     requestAnimationFrame(()=>{if(location.hash===url)enterSession(trigger,false)});
   }
 }
+// A short path to the archive. Native vertical scroll, touch and browser
+// history are left alone. The same event coordinates power deep links.
+function visitEvent(index,focus){
+  if(!active||session.open||index<0||index>=stories.length)return;
+  const event=stories[index];
+  const y=distanceFor(landmarks.get(event.id))*H;
+  window.scrollTo({top:Math.round(y),behavior:'instant'});
+  if(queued)cancelAnimationFrame(queued);
+  prev=0;
+  draw(performance.now());
+  if(focus)event.querySelector('.session-open').focus({preventScroll:true});
+}
+scrollCue.addEventListener('click',()=>visitEvent(0,true));
+window.addEventListener('keydown',e=>{
+  if(!active||session.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  const current=stories.findIndex(story=>story.classList.contains('showing'));
+  if(current<0)return;
+  const next=current+(e.key==='ArrowRight'?1:-1);
+  if(next<0||next>=stories.length)return;
+  e.preventDefault();
+  visitEvent(next,document.activeElement!==document.body);
+});
 window.addEventListener('hashchange', goToLandmark);
 window.addEventListener('load',()=>requestAnimationFrame(goToLandmark), {once:true});
 
