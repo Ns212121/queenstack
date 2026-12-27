@@ -67,7 +67,7 @@ main{position:relative;contain:style}
 .daylight,#wash,#stage::after{position:absolute;inset:0;pointer-events:none}
 .daylight{background:linear-gradient(121deg,#d7cbb899 -9%,transparent 22%,#fff7 29%,transparent 42%,transparent 75%,#d8c5ac44 90%,#fff2 97%),linear-gradient(171deg,#fff9,transparent 27%);z-index:-1}
 #wash{background:radial-gradient(ellipse at 26% 53%,var(--ink-tone,transparent),transparent 75%);opacity:0;z-index:-1}
-#stage::after,.face::after{content:"";background-image:url(assets/pulp.webp);opacity:.046;mix-blend-mode:multiply;z-index:18}
+#stage::after,.face::after{content:"";background-image:url(assets/pulp.webp);opacity:.046;z-index:18}
 #opening{position:relative;width:100%;text-align:center}
 h1{width:var(--brand-width,69vw);position:relative;margin-inline:auto;aspect-ratio:1460/204}
 .title-art{position:absolute;inset:0 0 0 15.7534%;filter:drop-shadow(0 .14vw .1vw #59000140) drop-shadow(.14vw .5vw .53vw #56000517);transform-origin:left}
@@ -95,6 +95,9 @@ footer{text-align:center}
 small{display:block;font-size:.8rem;line-height:1.5;color:#70665b}
 small a{color:inherit;text-underline-offset:.16em}
 .running main{height:calc((1 + var(--travel)) * 100vh);height:calc((1 + var(--travel)) * 100svh)}
+@supports (height:100dvh){
+  .running main{height:calc(var(--travel) * 100svh + 100dvh)}
+}
 .running #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
 .running #opening,.running #opening p,.running h1,.scroll,.rig,.note,.decal,.progress,.running article,.running footer,#deck,.pass,.link{position:absolute;left:0;top:0}
 .running h1{left:50%;translate:-50% -50%;top:var(--logo-y)}
@@ -113,8 +116,14 @@ small a{color:inherit;text-underline-offset:.16em}
 .decal{container-type:inline-size;transform-origin:center;will-change:transform}
 .drift,.lift,.decal img,.relief{display:block;position:absolute;inset:0;width:100%;height:100%}
 .decal .lift{transition:transform .28s cubic-bezier(.2,.75,.25,1),filter .26s}
-.decal .drift{filter:drop-shadow(0 1px .75px #16192058) drop-shadow(0 var(--dz,10px) var(--blur,9px) rgb(22 21 27 / var(--alpha,.23)))}
-.decal.central .drift{filter:drop-shadow(.08vw .18vw .12vw #4314144a) drop-shadow(0 var(--dz,4px) var(--blur,4px) #52141824)}
+.decal .drift{filter:drop-shadow(0 1px .75px #16192058) drop-shadow(0 10px 10px #16151b2e)}
+.decal.central .drift{filter:drop-shadow(.08vw .18vw .12vw #4314144a) drop-shadow(0 4px 4px #52141824)}
+.decal.landed .drift{filter:drop-shadow(0 1px 1px #16192055)}
+@media (pointer:coarse),(max-width:760px){
+  #lid,#strap{filter:none}
+  .decal .drift,.decal.central .drift{filter:drop-shadow(0 4px 4px #16151b36)}
+}
+.reading-session .scroll i:after,.scroll.rest i:after{animation-play-state:paused}
 .relief img{object-fit:contain}
 .qub img{background:white;border-radius:5%/12%;padding:4.38%}
 .devcon img{background:url(assets/devcon-backing.svg) center/100% 100% no-repeat}
@@ -136,14 +145,14 @@ small a{color:inherit;text-underline-offset:.16em}
 .running .stories{position:static;max-width:none}
 .running article{width:min(42vw,49rem);left:51%;top:52%;translate:0 -50%}
 #deck{width:100%;height:100%;pointer-events:none;z-index:6}
-.pass{width:var(--pw);aspect-ratio: .704;container-type:inline-size;transform-origin:center;will-change:transform}
+.pass{width:var(--pw);aspect-ratio: .704;container-type:inline-size;transform-origin:center}
 .link{width:calc(.132 * var(--pw));transform-origin:50% 7.15%;z-index:10;filter:drop-shadow(1px 2px 1px #20040b77)}
 .plastic,.face{position:absolute;inset:0;border-radius:5.8cqw}
 .plastic{transform-origin:center;transform-style:preserve-3d}
 .face{isolation:isolate;overflow:hidden;background:linear-gradient(128deg,#fffefb,var(--paper) 68%,#f8f2e9);color:var(--ink);box-shadow:0 0 0 1px #37373726,inset 1px .31cqw 0 #ffffffcb,inset 0 -.55cqw .32cqw #87453038,0 .5cqw .12cqw #cb3d28,0 .84cqw .7cqw #4e1c131a,0 3cqw 4.5cqw #391c1321,1.6cqw 8cqw 11cqw #32170f12;backface-visibility:hidden;transform:translateZ(.26cqw)}
 .face::after,.face::before{position:absolute;inset:0;pointer-events:none}
 .face::after{opacity:.054}
-.face::before{content:"";z-index:8;background:linear-gradient(122deg,transparent 22%,#ffffff09 34%,#fff4 45%,#ffffff19 50%,transparent 64%) var(--glint,100%) center/260% 145%;mix-blend-mode:screen}
+.face::before{content:"";z-index:8;background:linear-gradient(122deg,transparent 22%,#ffffff09 34%,#fff4 45%,#ffffff19 50%,transparent 64%) center/100% 145%;right:auto;width:260%;transform:translateX(calc(-.615385 * var(--glint,100%)))}
 .face.red{background:radial-gradient(ellipse at 15% 10%,#ff2819,transparent 59%),linear-gradient(145deg,#ec1217,#ce0011 49%,#ac0006 86%,#c00509);color:white;box-shadow:0 0 0 1px #7d010538,inset .27cqw .38cqw .19cqw #ffb9a8,inset -.15cqw -.3cqw .22cqw #55010166,0 .6cqw 0 #8b0404,0 1cqw 1cqw #22030620,0 4cqw 7cqw #4a131926,1.5cqw 8cqw 13cqw #22030622}
 .slot{position:absolute;left:40%;top:4.5%;width:20%;height:3.25%;background:#ebe4d9;border-radius:99px;box-shadow:inset 0 .8cqw .55cqw #0006,0 .25cqw .16cqw #fff8}
 .face .brand{position:absolute;top:12.3%;left:8%;font:700 4.43cqw var(--display);letter-spacing:-.055em}
@@ -215,7 +224,7 @@ html:not(.running) #opening,html:not(.running) footer,html:not(.running) article
   .fanned .ticket:hover .plastic{translate:0 -7%}
 }
 .running article{visibility:hidden;opacity:0}
-.running article.showing{visibility:visible;opacity:1;animation:read .27s cubic-bezier(.22,.73,.28,1)}
+.running article.showing{visibility:visible;opacity:1;animation:read .2s cubic-bezier(.22,.73,.28,1)}
 @keyframes read{from{opacity:.14;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(max-aspect-ratio:11/10),(max-width:760px){
   .running .note{top:clamp(10%,calc(47% - 38vw),30%)}
@@ -327,7 +336,8 @@ html:not(.running) .poster-button img{width:100%;aspect-ratio:auto}
 .session-hit:focus-visible,.session-open:focus-visible,.poster-button:focus-visible,#gemini-session :is(button,summary,a):focus-visible{outline:3px solid #467bff;outline-offset:4px}
 @media(max-width:760px),(max-aspect-ratio:11/10),(max-height:620px){.session-open{margin-top:.35em}}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .session-pass .plastic,.session-open svg,.session-close,.session-return span{transition:translate .3s ease,transform .3s ease}
+  .session-pass .plastic{transition:translate .2s ease}
+  .session-open svg,.session-close,.session-return span{transition:transform .25s ease}
   #deck:not(.fanned) .session-pass.interactive:hover .plastic{translate:0 -1.65%}
   .session-open:hover svg{translate:3px -3px}
   .session-close:hover{transform:rotate(8deg) scale(1.06)}
@@ -341,7 +351,7 @@ html.reading-session{overflow:hidden;overscroll-behavior:none}
 }
 #gemini-session::backdrop{background:transparent}
 .session-paper{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;outline:0;background:var(--trim);isolation:isolate}
-.session-paper:before{content:"";position:fixed;inset:0;pointer-events:none;background:url(assets/pulp.webp);mix-blend-mode:multiply;z-index:-1;opacity:.045}
+.session-paper:before{content:"";position:fixed;inset:0;pointer-events:none;background:url(assets/pulp.webp);z-index:-1;opacity:.045}
 .session-close{position:absolute;right:clamp(1.1rem,3vw,4rem);top:calc(env(safe-area-inset-top) + clamp(1.1rem,2.3vw,2.75rem));z-index:4;width:46px;height:46px;border-radius:50%;color:#101d4c;background:#fffdf7;display:grid;place-items:center;box-shadow:0 2px 9px #08133b29}
 .session-sky{position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;min-height:clamp(310px,42svh,590px);padding:6.25rem 4vw 5.2rem;background:#030724;color:#fff;text-align:center}
 .session-art{position:absolute;inset:-3%;z-index:-1;background:url(assets/gemini-ribbon.svg) center/100% 100% no-repeat}
@@ -658,7 +668,7 @@ article .session-open svg{flex:none}
     </header>
     <div class="scroll" aria-hidden="true"><span>Scroll into 2027</span><i></i></div>
     <div id="lid" class="rig" aria-hidden="true">
-      <img src="assets/aluminium.webp" width="2400" height="1800" alt="" fetchpriority="high">
+      <img src="assets/aluminium.webp" width="2400" height="1800" alt="" decoding="async">
     </div>
     <div id="stickers" role="group" aria-label="The red Queenstack symbol and stickers for Queen’s University Belfast, Google Developer Groups, Google DeepMind, AWS, Devcon and Hacker House Goa land on a silver laptop.">
       <div class="decal central" data-name="queenstack"><div class="drift"><div class="lift"><img class="backing" src="assets/queenstack-sticker.svg" alt=""><span class="relief"><img src="assets/queenstack-3d-left.webp" alt=""><img src="assets/queenstack-3d-right.webp" alt=""></span></div></div></div>
@@ -670,7 +680,7 @@ article .session-open svg{flex:none}
       <div class="decal devcon" data-name="devcon"><div class="drift"><div class="lift"><img src="assets/devcon-diamond.svg" alt=""><button type="button" class="session-hit" data-event="devcon" aria-haspopup="dialog" aria-controls="gemini-session" aria-label="Open Road to Devcon"></button></div></div></div>
     </div>
     <p class="note">We bring students and developers from Ahmedabad and Gandhinagar together for hands-on workshops and meetups.</p>
-    <div id="strap" class="rig" aria-hidden="true"><img src="assets/lanyard.webp" width="2800" height="2100" alt=""></div>
+    <div id="strap" class="rig" aria-hidden="true"><img src="assets/lanyard.webp" fetchpriority="low" decoding="async" width="2800" height="2100" alt=""></div>
     <div id="deck">
       <div id="cover" class="pass">
         <div class="plastic">
@@ -830,18 +840,18 @@ article .session-open svg{flex:none}
       <button type="button" aria-label="Next photo" aria-controls="photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
     </nav>
   </header>
-  <div class="frames" id="photos" tabindex="0" aria-label="Event photos. Swipe or use left and right arrows."><div class="negative regular" data-num="0" data-photo="136"><div class="print"><img width="1600" height="1200" src="assets/recap-136.webp" alt="A full house at Queen’s GIFT City"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative regular" data-num="1" data-photo="16"><div class="print"><img width="1600" height="1200" src="assets/recap-16.webp" alt="Nikhil delivers the closing remarks"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative regular" data-num="2" data-photo="144"><div class="print"><img width="1600" height="1200" src="assets/recap-144.webp" alt="Taking the conversation into the crowd"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative cinema" data-num="3" data-photo="126"><div class="print"><img width="1600" height="900" src="assets/recap-126.webp" alt="The Google DeepMind keynote"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative regular" data-num="4" data-photo="14"><div class="print"><img width="1600" height="1200" src="assets/recap-14.webp" alt="A thank-you after the keynote"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative vertical" data-num="5" data-photo="60"><div class="print"><img width="1050" height="1400" src="assets/recap-60.webp" alt="Laptops open for the workshop"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative cinema" data-num="6" data-photo="98"><div class="print"><img width="1600" height="900" src="assets/recap-98.webp" alt="At the lectern for the voice agent session"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative regular" data-num="7" data-photo="10"><div class="print"><img width="1600" height="1200" src="assets/recap-10.webp" alt="A keepsake for the workshop speaker"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative regular" data-num="8" data-photo="8"><div class="print"><img width="1600" height="1200" src="assets/recap-8.webp" alt="A moment of thanks"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative regular" data-num="9" data-photo="7"><div class="print"><img width="1600" height="1200" src="assets/recap-7.webp" alt="Nikhil at Queen’s GIFT City"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative vertical" data-num="10" data-photo="2"><div class="print"><img width="1050" height="1400" src="assets/recap-2.webp" alt="One last photo together"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative regular" data-num="11" data-photo="6"><div class="print"><img width="1600" height="1200" src="assets/recap-6.webp" alt="The crowd that closed Chapter 2026"><span class="imprint" aria-hidden="true">Queenstack</span></div></div></div>
+  <div class="frames" id="photos" tabindex="0" aria-label="Event photos. Swipe or use left and right arrows."><div class="negative regular" data-num="0" data-photo="136"><div class="print"><img loading="lazy" decoding="async" width="1600" height="1200" data-src="assets/recap-136.webp" alt="A full house at Queen’s GIFT City"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative regular" data-num="1" data-photo="16"><div class="print"><img loading="lazy" decoding="async" width="1600" height="1200" data-src="assets/recap-16.webp" alt="Nikhil delivers the closing remarks"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative regular" data-num="2" data-photo="144"><div class="print"><img loading="lazy" decoding="async" width="1600" height="1200" data-src="assets/recap-144.webp" alt="Taking the conversation into the crowd"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative cinema" data-num="3" data-photo="126"><div class="print"><img loading="lazy" decoding="async" width="1600" height="900" data-src="assets/recap-126.webp" alt="The Google DeepMind keynote"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative regular" data-num="4" data-photo="14"><div class="print"><img loading="lazy" decoding="async" width="1600" height="1200" data-src="assets/recap-14.webp" alt="A thank-you after the keynote"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative vertical" data-num="5" data-photo="60"><div class="print"><img loading="lazy" decoding="async" width="1050" height="1400" data-src="assets/recap-60.webp" alt="Laptops open for the workshop"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative cinema" data-num="6" data-photo="98"><div class="print"><img loading="lazy" decoding="async" width="1600" height="900" data-src="assets/recap-98.webp" alt="At the lectern for the voice agent session"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative regular" data-num="7" data-photo="10"><div class="print"><img loading="lazy" decoding="async" width="1600" height="1200" data-src="assets/recap-10.webp" alt="A keepsake for the workshop speaker"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative regular" data-num="8" data-photo="8"><div class="print"><img loading="lazy" decoding="async" width="1600" height="1200" data-src="assets/recap-8.webp" alt="A moment of thanks"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative regular" data-num="9" data-photo="7"><div class="print"><img loading="lazy" decoding="async" width="1600" height="1200" data-src="assets/recap-7.webp" alt="Nikhil at Queen’s GIFT City"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative vertical" data-num="10" data-photo="2"><div class="print"><img loading="lazy" decoding="async" width="1050" height="1400" data-src="assets/recap-2.webp" alt="One last photo together"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative regular" data-num="11" data-photo="6"><div class="print"><img loading="lazy" decoding="async" width="1600" height="1200" data-src="assets/recap-6.webp" alt="The crowd that closed Chapter 2026"><span class="imprint" aria-hidden="true">Queenstack</span></div></div></div>
   <div class="photo-info" role="status" aria-atomic="true"><span></span></div>
   <a class="full-album" href="https://drive.google.com/drive/folders/1ws99IpIGtuUJUK_6KJuW6_8ftdRAGV1V?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View all 165 photos on Google Drive (opens in a new tab)">
 
@@ -893,13 +903,13 @@ article .session-open svg{flex:none}
       <button type="button" aria-label="Next photo" aria-controls="devcon-photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
     </nav>
   </header>
-  <div class="frames" id="devcon-photos" tabindex="0" aria-label="Event photos. Swipe or use left and right arrows."><div class="negative regular" data-num="0" data-photo="road-1"><div class="print"><img loading="lazy" decoding="async" width="1680" height="1260" src="assets/road-recap-1.webp" alt="Onchain Gujju and the GIFT City crew"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative vertical" data-num="1" data-photo="road-6"><div class="print"><img loading="lazy" decoding="async" width="1200" height="1600" src="assets/road-recap-6.webp" alt="A show of hands on what we think of crypto"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative regular" data-num="2" data-photo="road-36"><div class="print"><img loading="lazy" decoding="async" width="1680" height="1260" src="assets/road-recap-36.webp" alt="Where do we use blockchain today?"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative vertical" data-num="3" data-photo="road-34"><div class="print"><img loading="lazy" decoding="async" width="1200" height="1600" src="assets/road-recap-34.webp" alt="Getting involved with the Ethereum community"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative cinema" data-num="4" data-photo="road-26"><div class="print"><img loading="lazy" decoding="async" width="1680" height="945" src="assets/road-recap-26.webp" alt="How does a digital rupee differ from a UPI payment?"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative vertical" data-num="5" data-photo="road-29"><div class="print"><img loading="lazy" decoding="async" width="1200" height="1600" src="assets/road-recap-29.webp" alt="Who owns what we put on the web?"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
-<div class="negative regular" data-num="6" data-photo="road-22"><div class="print"><img loading="lazy" decoding="async" width="1680" height="1260" src="assets/road-recap-22.webp" alt="A conversation with the team after the session"><span class="imprint" aria-hidden="true">Queenstack</span></div></div></div>
+  <div class="frames" id="devcon-photos" tabindex="0" aria-label="Event photos. Swipe or use left and right arrows."><div class="negative regular" data-num="0" data-photo="road-1"><div class="print"><img loading="lazy" decoding="async" width="1680" height="1260" data-src="assets/road-recap-1.webp" alt="Onchain Gujju and the GIFT City crew"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative vertical" data-num="1" data-photo="road-6"><div class="print"><img loading="lazy" decoding="async" width="1200" height="1600" data-src="assets/road-recap-6.webp" alt="A show of hands on what we think of crypto"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative regular" data-num="2" data-photo="road-36"><div class="print"><img loading="lazy" decoding="async" width="1680" height="1260" data-src="assets/road-recap-36.webp" alt="Where do we use blockchain today?"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative vertical" data-num="3" data-photo="road-34"><div class="print"><img loading="lazy" decoding="async" width="1200" height="1600" data-src="assets/road-recap-34.webp" alt="Getting involved with the Ethereum community"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative cinema" data-num="4" data-photo="road-26"><div class="print"><img loading="lazy" decoding="async" width="1680" height="945" data-src="assets/road-recap-26.webp" alt="How does a digital rupee differ from a UPI payment?"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative vertical" data-num="5" data-photo="road-29"><div class="print"><img loading="lazy" decoding="async" width="1200" height="1600" data-src="assets/road-recap-29.webp" alt="Who owns what we put on the web?"><span class="imprint" aria-hidden="true">Queenstack</span></div></div>
+<div class="negative regular" data-num="6" data-photo="road-22"><div class="print"><img loading="lazy" decoding="async" width="1680" height="1260" data-src="assets/road-recap-22.webp" alt="A conversation with the team after the session"><span class="imprint" aria-hidden="true">Queenstack</span></div></div></div>
   <div class="photo-info" role="status" aria-atomic="true"><span></span></div>
   <a class="full-album" href="https://drive.google.com/drive/folders/1LbHtXZlvs2FP8Mt88inIFPxtMn4PVLi1" target="_blank" rel="noopener noreferrer" aria-label="View all photos on Google Drive (opens in a new tab)">
 
@@ -929,7 +939,7 @@ article .session-open svg{flex:none}
       </div>
       <div class="episode">
         <button class="episode-cover" type="button" aria-label="Play Beyond Blockchain: BNB Chain, Web3 &amp; On-Chain Art on this page">
-          <img class="episode-image" width="1280" height="720" loading="lazy" decoding="async" src="assets/devcon-podcast.png" alt="">
+          <img class="episode-image" width="1280" height="720" loading="lazy" decoding="async" data-src="assets/devcon-podcast.png" alt="">
           <span class="episode-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.94c0-1.07 1.16-1.74 2.08-1.2l12 7.04a1.4 1.4 0 0 1 0 2.44l-12 7.04A1.39 1.39 0 0 1 7 19.06Z"/></svg>8:35</span>
         </button>
       </div>
@@ -1095,11 +1105,19 @@ const smooth=t=>t*t*(3-2*t), ease=(p,a,b)=>smooth(step(p,a,b)), pulse=t=>sin(t*P
 const tr=(x,y)=>'translate3d('+x+'px,'+y+'px,0)';
 const rot=a=>' rotate('+a+'deg)';
 const turn=(x,y,a)=>[x*cos(a*rad)-y*sin(a*rad),y*cos(a*rad)+x*sin(a*rad)];
-const move=(el,tf)=>el.style.transform=tf;
+const transforms=new WeakMap(), opacities=new WeakMap();
+function move(el,tf){
+  if(transforms.get(el)===tf)return;
+  transforms.set(el,tf);
+  el.style.transform=tf;
+}
 const set=(el,k,v)=>el.style.setProperty(k,v);
 function visible(el,value){
-  el.style.visibility=value>.0004?'visible':'hidden';
-  el.style.opacity=clamp(value);
+  const opacity=clamp(value);
+  if(opacities.get(el)===opacity)return;
+  opacities.set(el,opacity);
+  el.style.visibility=opacity>.0004?'visible':'hidden';
+  el.style.opacity=opacity;
 }
 // The archive gains one beat per additional ticket.
 const interval=1.12, moreTime=interval*(stories.length-4);
@@ -1110,10 +1128,18 @@ keepsake.addEventListener('click',()=>{
   keepsake.setAttribute('aria-pressed',String(back));
   keepsake.setAttribute('aria-label',back?'See you between lectures. Flip the Chapter 2027 ticket back':'Flip the Chapter 2027 ticket');
 });
-set(root,'--travel',total);
+// Keep the laptop and finale at their original pace. Shorten only the
+// distance between events. Both scrolling and bookmarks use this mapping.
+const firstPass=5.27, lastPass=firstPass+(stories.length-1)*interval;
+const pace=.70, stackLength=(lastPass-firstPass)*pace;
+const distanceFor=t=>t-(1-pace)*max(0,min(t,lastPass)-firstPass);
+const timeFor=d=>d+(1/pace-1)*max(0,min(d-firstPass,stackLength));
+const sceneLength=distanceFor(total);
+set(root,'--travel',sceneLength);
+const stickers=$('#stickers'),bar=$('.progress'),coarse=matchMedia('(pointer:coarse)');
 const mobileArt=document.createElement('div');
 mobileArt.className='statics';
-mobileArt.innerHTML='<img src="assets/campus-laptop.webp" alt="A laptop covered in stickers from our community events.">';
+mobileArt.innerHTML='<img loading="lazy" decoding="async" src="assets/campus-laptop.webp" alt="A laptop covered in stickers from our community events.">';
 note.before(mobileArt);
 const fallbackTitle=document.createElement('h2');
 fallbackTitle.className='statics';
@@ -1137,6 +1163,7 @@ stories.forEach((article,i)=>{
   set(article,'--color',colour);
   const art=poster==='goa'?$('#goa-title .coast-print').cloneNode(true):new Image();
   if(art instanceof HTMLImageElement){
+    art.fetchPriority='low';
     art.src='assets/'+poster+'.svg';
     art.alt='';
   }
@@ -1399,6 +1426,14 @@ function enterSession(trigger,remember=true){
   archiveTravel=active?travel:0;
   if(remember)history.pushState({queenstackSession:true},'',sessionHash);
   root.classList.add('reading-session');
+  // Activate the selected event only. In particular, keep photo URLs off
+  // the critical path even in browsers that eagerly load hidden images.
+  for(const image of paper.querySelectorAll('img[data-src]')){
+    image.src=image.dataset.src;
+    image.removeAttribute('data-src');
+  }
+  const gallery=paper.querySelector('.recap');
+  if(gallery && !photoGalleries.has(paper))photoGalleries.set(paper,mountGallery(gallery));
   session.showModal();
   photoGalleries.get(paper)?.();
   positionRecap();
@@ -1423,7 +1458,7 @@ async function exitSession(){
   root.classList.remove('reading-session');
   restoreArchivePosition();
   // Resync the scene immediately if the browser followed the underlying hash.
-  if(active)resize();
+  resize();
   requestAnimationFrame(()=>{
     if(closing&&transitionId===id){
       restoreArchivePosition();
@@ -1448,9 +1483,6 @@ $('.session-close').addEventListener('click',returnToArchive);
 document.querySelectorAll('.session-return').forEach(btn=>btn.addEventListener('click',returnToArchive));
 session.addEventListener('cancel',e=>{e.preventDefault();returnToArchive()});
 const photoGalleries=new Map();
-for(const gallery of document.querySelectorAll('.recap')){
-  photoGalleries.set(gallery.closest('.session-paper'),mountGallery(gallery));
-}
 function mountGallery(gallery){
   // Loop only the edges. These clones share decoded images with the main gallery.
   const reel=gallery.querySelector('.frames'),shots=Array.from(reel.children);
@@ -1465,7 +1497,9 @@ function mountGallery(gallery){
   reel.append(...shots.slice(0,3).map(edgeCopy));
   const strip=Array.from(reel.children);
   let photoIndex=0,focusedShot,frameRequest=0,settleTimer,destination=null;
-  const centerOf=node=>node.offsetLeft+node.offsetWidth/2;
+  // Measure once per layout, never between class changes during a swipe.
+  const centers=new Map();
+  const centerOf=node=>centers.get(node);
   function nearest(){
     const center=reel.scrollLeft+reel.clientWidth/2;
     return strip.reduce((a,b)=>Math.abs(centerOf(a)-center)<Math.abs(centerOf(b)-center)?a:b);
@@ -1473,9 +1507,10 @@ function mountGallery(gallery){
   function describeFrame(node){
     if(node===focusedShot)return;
     const index=Number(node.dataset.num);
-    strip.forEach(shot=>{
+    const focusIndex=strip.indexOf(node);
+    strip.forEach((shot,i)=>{
       shot.classList.toggle('current',node===shot);
-      shot.classList.toggle('past',shot.offsetLeft<node.offsetLeft);
+      shot.classList.toggle('past',i<focusIndex);
     });
     if(!focusedShot||photoIndex!==index){
       caption.textContent=shots[index].querySelector('img').alt;
@@ -1499,6 +1534,8 @@ function mountGallery(gallery){
   }
   function resetGallery(){
     clearTimeout(settleTimer);
+    if(!reel.clientWidth)return;
+    for(const shot of strip)centers.set(shot,shot.offsetLeft+shot.offsetWidth/2);
     placeShot(shots[photoIndex]);
   }
   function finishSwipe(){
@@ -1554,7 +1591,9 @@ function measure(){
   if((portrait && (H-maxText<272 || W<335))||(!portrait&&maxText>.79*H)){
     active=false;keepsake.disabled=false;root.classList.remove('running');return
   }
-  travel=track.offsetHeight-H;
+  // Use the stable stage as the ruler. Browser toolbar resizes should not
+  // skip a scene, even at the end of a long mobile swipe.
+  travel=max(1,Math.min(track.offsetHeight-document.documentElement.clientHeight,H*sceneLength));
   headlineWidth=portrait?min(W*.92,820):min(W*.635,1.29*H,1240);
   headlineY=portrait?H*.464:H*.45;
   set(root,'--brand-width',headlineWidth+'px');
@@ -1573,6 +1612,7 @@ function measure(){
     cardW=min(.323*W,H*.446,605);cardH=cardW/.704;
     cardX=.288*W;cardY=.522*H;storyY=.522*H;
   }
+  fanLayout=layoutFan();
   set(root,'--pw',wideCard+'px');
   for(const a of stories)a.style.top=storyY+'px';
   for(const [i,d] of decals.entries()){
@@ -1588,7 +1628,7 @@ function measure(){
     d.el.style.height=d.basis/d.ratio+'px';
   }
 }
-function drawLaptop(t,clock){
+function drawLaptop(t){
   const travelIn=ease(t,.026,1.05),out=1-travelIn;
   const angle=ease(t,.68,2.75);
   const lower=ease(t,2.07,3.14),zoom=ease(t,3.23,4.32),lift=ease(t,4.51,5.22);
@@ -1617,32 +1657,36 @@ function drawLaptop(t,clock){
     move(el,tr(x-hRef*origin[0],y-hRef*origin[1])+rot(rotation)+' scale('+(scale*k/hRef)+')')
   }
   visible(lid,travelIn===0?0:1-ease(t,4.19,4.98));
-  if(t>0&&t<4.98)placeRig(lid,clipX,clipY,roll,1);
+  if(travelIn>0&&t<4.98)placeRig(lid,clipX,clipY,roll,1);
   const caption=ease(t,2.36,2.88)*(1-ease(t,3.18,3.385));
   visible(note,caption);move(note,tr(0,-20*(1-caption)));
-  visible($('#stickers'),1-ease(t,4.19,4.98));
-  if(t<4.98){
+  visible(stickers,1-ease(t,4.19,4.98));
+  if(t>=4.98){
+    visible(white,0);visible(front,0);
+  }else{
     for(const [i,d] of decals.entries()){
       const [x,y,startSize,a]=d.from;
       const local=step(t,d.start,d.stop),land=smooth(local),alt=pulse(local),flat=ease(local,.52,1);
       const [dx,dy]=turn((d.u-origin[0])*scale,(d.v-origin[1])*scale,roll);
-      const oscillation=sin(clock/1210+2.86*i);
       const breath=i?min(7,H*.008)*idle:0;
-      const waveX=(oscillation*.36+aimX*(i%2?1:-1))*breath;
-      const waveY=(cos(clock/1160+i*1.85)+aimY*(i%3===0?-1:1))*breath;
+      const waveX=aimX*(i%2?1:-1)*breath;
+      const waveY=aimY*(i%3===0?-1:1)*breath;
       const expand=i?ease(t,.05,.93)*(1-land):0;
       const arcX=i?((x>W*.5?1:-1)*.097):.059;
       const arcY=i?((y>H*.58?1:-1)*.113):-.138;
       const tx=mix(x,clipX+dx-(i?0:(centerX-W*.5)*out**.18),land)+alt*arcX*S+waveX+(x-W*.5)*expand*.073;
       const ty=mix(y,clipY+dy,land)+alt*arcY*S+waveY+(y-H*.5)*expand*.071;
       const factor=(mix(startSize,scale*d.w,land)*(1+alt*(i?.26:.44)))/d.basis;
-      const tilt=mix(a,d.rotEnd+roll,land)+oscillation*.97*idle*(i?1:0)+alt*(i%2?18:-24);
+      const tilt=mix(a,d.rotEnd+roll,land)+alt*(i%2?18:-24);
       const az=alt*(i%2?28:-29);
-      const dz=i?(1-flat)*min(17,W*.013)+alt*16:4*(1-flat)+alt*8;
       const ratio=mix(1,d.depth,flat);
       move(d.el,tr(tx-d.basis*.5,ty-d.basis/d.ratio*.5)+rot(tilt)+' perspective(940px) rotateX('+az+'deg) rotateY('+(alt*(i?16:41))+'deg) scale('+factor+') matrix(1,0,'+(flat*d.skew)+','+ratio+',0,0)');
-      set(d.el,'--dz',dz+'px');set(d.el,'--blur',(.9+dz*.94)+'px');set(d.el,'--alpha',.18+alt*.06);
-      d.el.style.zIndex=alt>.001?4:i?2:3;
+      const landed=flat>.6, z=alt>.001?4:i?2:3;
+      if(d.landed!==landed){
+        d.el.classList.toggle('landed',landed);
+        d.landed=landed;
+      }
+      if(d.z!==z){d.el.style.zIndex=z;d.z=z}
       if(!i){
         visible(white,ease(local,.38,.78));visible(front,1-ease(local,.68,1))
       }
@@ -1653,16 +1697,19 @@ function drawLaptop(t,clock){
   const hookAngle=roll-36*(1-lay)+swing*5;
   const size=scale*.172*(1+.08*(1-lay)),rotCard=hookAngle+66+12*swing+18*(1-lay);
   visible(strap,(flying>0?1:0)*(1-ease(t,4.55,4.92)));
-  placeRig(strap,hookX,hookY,hookAngle,1+.08*(1-lay));
+  if(flying>0&&t<4.92)placeRig(strap,hookX,hookY,hookAngle,1+.08*(1-lay));
   visible(ring,(flying>0?1:0)*(1-ease(t,4.54,4.82)));
-  move(ring,tr(hookX-.066*wideCard,hookY-.0132*wideCard)+rot(rotCard)+' scale('+size/wideCard+')');
+  if(flying>0&&t<4.82)move(ring,tr(hookX-.066*wideCard,hookY-.0132*wideCard)+rot(rotCard)+' scale('+size/wideCard+')');
   const mid=turn(0,size*.782,rotCard);
   return [hookX+mid[0],hookY+mid[1]+lift*H*.59,rotCard,size];
 }
 function positionPass(pass,x,y,w,r,flip,glint=100,lean=0){
   move(pass,tr(x-wideCard/2,y-wideCard/1.408)+rot(r)+' scale('+w/wideCard+')');
   move(pass.firstElementChild,'perspective('+(wideCard*4.3)+'px) rotateX('+lean+'deg) rotateY('+flip+'deg)');
-  set(pass,'--glint',glint+'%');
+  if(pass.glint!==glint){
+    set(pass,'--glint',glint+'%');
+    pass.glint=glint;
+  }
 }
 // The back of the stack stays visible as the front badge turns edge-on.
 const reverse=document.createElement('div');
@@ -1670,7 +1717,24 @@ reverse.className='pass reverse';
 reverse.setAttribute('aria-hidden','true');
 reverse.innerHTML='<div class="plastic"><div class="face red"><div class="slot"></div><img class="stamp" src="assets/queenstack-mark.svg" alt=""><div class="barcode"></div></div></div>';
 cover.before(reverse);
-const settle=stories.map((_,i)=>5.27+i*interval);
+const settle=stories.map((_,i)=>firstPass+i*interval);
+const pick=new Float64Array(stories.length);
+let tone, fanLayout;
+function layoutFan(){
+  // Card offsets only depend on viewport dimensions and the event count.
+  const rows=portrait&&stories.length>6?2:1, columns=Math.ceil(stories.length/rows);
+  const gap=portrait?.82:.867;
+  const width=min(W*.96/((columns-1)*gap+(portrait?1.24:1.5)),H*(rows>1?.137:portrait?.209:.247));
+  return stories.map((_,i)=>{
+    const row=Math.floor(i/columns), across=min(columns,stories.length-row*columns);
+    const offset=i%columns-(across-1)/2, unit=offset/max(1,(across-1)/2);
+    return {
+      x:W*.5+offset*width*gap,
+      y:H*(portrait?.492:.50)+((row-(rows-1)/2)*1.79+(portrait?.085:.31)*(unit*unit-.42))*width,
+      width, turn:unit*(portrait?10:22), part:offset<0?-1:1
+    };
+  });
+}
 function drawArchive(t,lead){
   const turnPage=ease(t,4.48,5.07),flip=ease(t,4.675,5.145),clip=t>2.24;
   const [x,y,r,w]=lead;
@@ -1679,12 +1743,12 @@ function drawArchive(t,lead){
   // Let the 2026 passes settle before they part for the new chapter.
   const leave=ease(finale,10.21,10.98),arrive27=ease(finale,10.49,11.34),copy27=ease(finale,10.93,11.45);
   deck.classList.toggle('fanned',spread>.95 && !leave);
-  visible(endBrand,1-ease(finale,10.22,10.65));
+  visible(endBrand,finale<=9.43?0:1-ease(finale,10.22,10.65));
   move(endBrand,tr(0,-36*leave));
   visible(upcoming,arrive27);
+  visible(nextCopy,copy27);
   if(arrive27>0){
     move(upcoming,tr(0,(1-arrive27)*H*.42)+rot((1-arrive27)*11)+' scale('+(1-.16*(1-arrive27))+')');
-    visible(nextCopy,copy27);
     move(nextCopy,tr(0,22*(1-copy27)));
   }
   const ready=arrive27>.97;
@@ -1702,14 +1766,21 @@ function drawArchive(t,lead){
   visible(cover,clip&&flip<.5?1:0);
   if(clip&&flip<.5)positionPass(cover,midX,midY,midW,midR,-180*flip,mix(129,-30,ease(t,3.45,4.74)),8*pulse(turnPage));
   visible(meta,ease(t,4.68,5.08)*(1-out));
-  const pick=settle.map((s,i)=>i?ease(t,s-.59,s):ease(t,4.678,5.095));
-  const accent=stories.map((a,i)=>pick[i]*(i===last?1-out:1-pick[i+1]));
-  const current=accent.indexOf(max(...accent));
-  set(wash,'--ink-tone',stories[current].dataset.paper);
-  visible(wash,Math.pow(max(...accent),2)*.68);
-  for(let i=0;i<stories.length;i++){
+  let peak=0,current=0;
+  for(let i=last;i>=0;i--){
+    pick[i]=i?ease(t,settle[i]-.59,settle[i]):ease(t,4.678,5.095);
+    const accent=pick[i]*(i===last?1-out:1-pick[i+1]);
+    if(accent>=peak){peak=accent;current=i}
+  }
+  if(tone!==current){tone=current;set(wash,'--ink-tone',stories[current].dataset.paper)}
+  visible(wash,peak*peak*.68);
+  // Walking from the back keeps a running depth without slicing arrays.
+  let behind=0;
+  for(let i=last;i>=0;i--){
     const a=stories[i],pass=passes[i];
     const arrive=pick[i],exit=i===last?out:pick[i+1];
+    const depth=min(behind,5);
+    behind+=arrive;
     // Finish the text reveal even when scrolling stops mid-transition.
     const selected=arrive >= (i===0?.40:.535) && exit<.535;
     a.classList.toggle('showing',selected);
@@ -1718,53 +1789,66 @@ function drawArchive(t,lead){
     const live=i?arrive>0:flip>=.5;
     visible(pass,live?1:0);
     if(!live)continue;
-    const behind=pick.slice(i+1).reduce((m,n)=>m+n,0);
     const startX=i?cardX+W*(portrait?.94:.095)*(1-progress):midX;
     const startY=i?cardY+(H*.58+cardH*.56)*(1-progress):midY;
     const throwAngle=i?(i%2?15:-12)*(1-progress):midR;
     // Limit the footprint of the stack as the archive grows.
-    const depth=min(behind,5);
     const passW=(i?cardW:midW)*(1-depth*.028);
     const dx=passW*.048*depth,dy=passW*(portrait?.022:.042)*depth;
-    // Two smaller fans keep every date visible on a phone, newest first in each row.
-    const rows=portrait&&stories.length>6?2:1, columns=Math.ceil(stories.length/rows);
-    const row=Math.floor(i/columns), across=min(columns,stories.length-row*columns);
-    const offset=i%columns-(across-1)/2, unit=offset/max(1,(across-1)/2);
-    const fanGap=portrait?.82:.867, fanTurn=unit*(portrait?10:22);
-    const fanW=min(W*.96/((columns-1)*fanGap+(portrait?1.24:1.5)),H*(rows>1?.137:portrait?.209:.247));
-    const fanX=W*.5+offset*fanW*fanGap;
-    const fanY=H*(portrait?.492:.50)+((row-(rows-1)/2)*1.79+(portrait?.085:.31)*(unit*unit-.42))*fanW;
+    const {x:fanX,y:fanY,width:fanW,turn:fanTurn,part}=fanLayout[i];
     const rank=i/max(1,last);
     const fan=ease(spread,rank*.30,1-(1-rank)*.225);
     const tx=mix(startX-dx,fanX,fan),ty=mix(startY-dy,fanY,fan)-pulse(fan)*fanW*.22;
     const angle=mix(throwAngle-(portrait?4.2:5.8)*depth,fanTurn,fan);
     const shine=110-120*progress+107*fan;
-    const part=offset<0?-1:1,away=ease(leave,i===0||i===last?0:.12,1);
+    const away=ease(leave,i===0||i===last?0:.12,1);
     positionPass(pass,tx+part*away*(W*.5+fanW),ty+away*fanW*.38,mix(passW,fanW,fan),angle+part*away*27,i?0:180*(1-flip),shine,pulse(progress)*(i?-23:8));
   }
   visible(end,ease(finale,9.43,9.9));
   move(end,tr(0,34*(1-spread)));
   end.style.pointerEvents=spread>.9?'auto':'none';
 }
+let lead, lastScene=-1;
+function archiveFrame(t){
+  // Between cards the scene is stationary, even though the bar is moving.
+  if(t<firstPass||t>lastPass)return t;
+  const i=Math.floor((t-firstPass)/interval);
+  return t<=settle[i]+interval-.59?settle[i]:t;
+}
 function draw(clock){
   queued=0;
+  if(document.hidden||session.open){prev=0;return}
   const remeasure=refreshNeeded;
   if(remeasure)measure();
-  if(!active)return;
-  const target=clamp(scrollY/travel)*total;
-  const dt=prev?min(55,clock-prev):16;
-  const amount=1-Math.exp(-dt/81);
-  prev=clock;
-  p=remeasure||abs(target-p)<.00028?target:mix(p,target,amount);
-  aimX=mix(aimX,pointerX,amount*.7);
-  aimY=mix(aimY,pointerY,amount*.7);
-  // Once the first composition has settled, only the hovering stickers need updating.
-  const lead=drawLaptop(p,clock);
-  if (p>.55 || remeasure || !deck.hidden) drawArchive(p,lead);
-  if(deck.hidden!==(p<=.55))deck.hidden=p<=.55;
-  move($('.progress'),'scaleX('+p/total+')');
+  if(!active){prev=0;return}
+  const ratio=clamp(scrollY/travel);
+  const target=timeFor(ratio*sceneLength);
+  const dt=prev?max(1,min(64,clock-prev)):16;
+  const old=p, delta=target-p;
+  // Follow a finger and scrollbar jumps directly. Smooth only short wheel
+  // movements, with a bounded lag even if frames are dropped.
+  const direct=remeasure||coarse.matches||abs(delta)>.42||abs(delta)<.001;
+  p=direct?target:target-Math.sign(delta)*min(.105,abs(delta)*Math.exp(-dt/32));
+  let tracking=false;
+  if(p<.72){
+    const approach=(a,b)=>abs(a-b)<.004?b:mix(a,b,1-Math.exp(-dt/55));
+    aimX=approach(aimX,pointerX);
+    aimY=approach(aimY,pointerY);
+    tracking=aimX!==pointerX||aimY!==pointerY;
+  }
+  if(remeasure||p<5.22||old<5.22)lead=drawLaptop(p);
+  if(remeasure||(p<.19)!==(old<.19))scrollCue.classList.toggle('rest',p>=.19);
+  const scene=p<=2.24?0:archiveFrame(p);
+  if(remeasure||scene!==lastScene){
+    const hidden=scene===0||scene>=moreTime+10.98;
+    if(deck.hidden!==hidden)deck.hidden=hidden;
+    drawArchive(scene,lead);
+    lastScene=scene;
+  }
+  move(bar,'scaleX('+ratio+')');
   if(first){first=false;if(p<.04 && !location.hash)appear()}
-  if((p!==target||p<.72)&&!document.hidden)schedule();
+  prev=0;
+  if(p!==target||tracking){prev=clock;schedule()}
 }
 function appear(){
   const items=[...document.querySelectorAll('.decal:not(.central) .lift')];
@@ -1773,11 +1857,16 @@ function appear(){
 }
 function schedule(){if(!queued)queued=requestAnimationFrame(draw)}
 function resize(){refreshNeeded=true;schedule()}
-window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('scroll',()=>{if(active&&!session.open)schedule()},{passive:true});
 window.addEventListener('resize',resize);
 window.addEventListener('pageshow',resize);
-window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){pointerX=e.clientX/W*2-1;pointerY=e.clientY/H*2-1}},{passive:true});
-document.addEventListener('visibilitychange',schedule);
+window.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||!active||session.open||p>=.72)return;
+  pointerX=e.clientX/W*2-1;
+  pointerY=e.clientY/H*2-1;
+  schedule();
+},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)resize()});
 still.addEventListener('change',resize);
 document.fonts.ready.then(resize);
 draw(performance.now());
@@ -1811,7 +1900,7 @@ function goToLandmark() {
   if (locationInStory === undefined) return;
   if (refreshNeeded) measure();
   if(active){
-    window.scrollTo(0,Math.round(travel*locationInStory/total));
+    window.scrollTo(0,Math.round(travel*distanceFor(locationInStory)/sceneLength));
     resize();
   }else if(direct)$('#'+key).scrollIntoView();
   if(direct){
