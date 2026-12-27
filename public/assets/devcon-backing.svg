@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="80" viewBox="0 0 310 80">
+  <defs>
+    <linearGradient id="vinyl" x1="0" y1="0" x2=".96" y2=".31">
+      <stop stop-color="#e8e8e9"/><stop offset="1" stop-color="#dddde0"/>
+    </linearGradient>
+  </defs>
+  <path d="M22.6 2.9Q26.8 -2.8 31 2.9L39.6 16Q42.3 20.5 49.5 20.5H303Q309.6 20.5 309.6 27V53Q309.6 59.5 303 59.5H49.5Q42.8 59.5 39.4 64.3L31 77Q26.8 82.8 22.6 77L2.4 48.2Q-1.5 42.8 2 36.6Z" fill="url(#vinyl)" stroke="#fafafa" stroke-width=".55"/>
+</svg>

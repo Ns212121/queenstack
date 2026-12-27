@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#78adff" stop-opacity=".38"/>
+      <stop offset=".38" stop-color="#729fff" stop-opacity=".27"/>
+      <stop offset=".68" stop-color="#6f9eff" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#80aaff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.35"/>
+    </filter>
+    <path id="arrow" d="M21.4 25.1Q19.5 19.5 25.1 21.4L41.6 27Q46.8 29.1 41.7 31.3L35.9 33.6Q34.3 34.3 33.6 35.9L31.3 41.7Q29.1 46.8 27 41.6Z"/>
+  </defs>
+  <circle cx="32" cy="32" r="32" fill="url(#halo)"/>
+  <g xmlns:xlink="http://www.w3.org/1999/xlink">
+    <use xlink:href="#arrow" transform="translate(0 1.2)" opacity=".39" stroke="#152041" stroke-width="2.1" filter="url(#shadow)"/>
+    <use xlink:href="#arrow" fill="#030305" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/>
+  </g>
+</svg>

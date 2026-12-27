@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "queenstack-7f6fb"
+  },
+  "targets": {
+    "queenstack-7f6fb": {
+      "hosting": {
+        "queenstack": ["queenstack"]
+      }
+    }
+  }
+}

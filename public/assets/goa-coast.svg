@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740">
+<defs>
+  <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#ee7669"/><stop offset=".61" stop-color="#ffd28e"/><stop offset="1" stop-color="#fcb16d"/></linearGradient>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#46aaa6"/><stop offset="1" stop-color="#12717b"/></linearGradient>
+  <path id="frond" d="M0 0Q92-91 208-45Q269-24 315 43Q260 4 228 5L209-13L213 4L179-6L167-21L168-10L133-14L116-32L121-15L89-17L54-10Q161-63 275 9Q177-64 0 0" />
+  <g id="palm" fill="#183b45">
+    <path d="M-48 785Q83 294 -9 0L3 1Q114 323 5 785Z"/>
+    <use href="#frond" transform="rotate(-12)"/><use href="#frond" transform="rotate(23) scale(.91)"/><use href="#frond" transform="rotate(54) scale(.84)"/>
+    <use href="#frond" transform="scale(-1 1) rotate(2)"/><use href="#frond" transform="scale(-1 1) rotate(37) scale(.97)"/><use href="#frond" transform="scale(-1 1) rotate(75) scale(.61)"/>
+    <use href="#frond" transform="rotate(-53) scale(.72)"/><use href="#frond" transform="scale(-1 1) rotate(-39) scale(.82)"/>
+  </g>
+  <path id="bird" d="M0 1Q16-3 29 9Q35-3 61-8Q43-6 29 16Q15 4 0 1" fill="#502c4a"/>
+</defs>
+<path fill="url(#dusk)" d="M0 0h1200v740H0z"/>
+<circle cx="799" cy="395" r="127" fill="#fff5c3"/>
+<use href="#bird" x="582" y="140"/><use href="#bird" transform="translate(654 120) scale(.6)"/><use href="#bird" transform="translate(637 175) scale(.73)"/>
+<path fill="#a35967" d="M1030 430Q937 382 881 421L815 438H1200V312Z"/>
+<path fill="#624465" d="M-10 392Q151 348 270 422L335 447H0Z"/>
+<path fill="url(#sea)" d="M0 439H1200V740H0Z"/>
+<path fill="#ffdf9d" d="M673 441h254l-130 9 97 9-205 6 122 6-82 11 145 2-109 7 39 8-71 8 130 4-98 8 39 6-33 4 40 7-63 4 34 4-20 9h55l-24-10 34-4-21-11 17-9-22-10-17-17 60-9-65-8 61-9-52-16Z"/>
+<g fill="none" stroke="#b6e5c4" stroke-linecap="round"><path stroke-width="4" d="M86 463h223m43 21h137m-430 2h110m189 64h125m-295-27h105m277-61h60m249 37h129M91 575h298m-375 45h220"/><path stroke-width="8" d="M-50 726Q84 645 419 618T1102 486"/></g>
+<path fill="#f9c585" d="M0 747Q98 661 420 633T1200 487V740Z"/>
+<path fill="#d57867" d="M65 747Q414 639 824 638L1200 489V742Z"/>
+<path fill="#183b45" d="M360 757Q635 649 722 675L853 622Q1045 573 1107 492L1200 457V760Z"/>
+<use href="#palm" transform="translate(985 138) rotate(-13) scale(1.04 .95)"/>
+<use href="#palm" transform="translate(930 348) rotate(-23) scale(.58)"/>
+<use href="#palm" transform="translate(1175 315) rotate(7) scale(.64)"/>
+</svg>
