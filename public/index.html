@@ -312,12 +312,14 @@ a:hover,a:focus-visible{color:var(--red)}
 @media(prefers-reduced-motion:reduce){.folio{transition:none}}
 html:not(.running) #chapter-2027,html:not(.running) .next-copy{visibility:visible!important;opacity:1!important;transform:none!important}
 html:not(.running) .end-brand{opacity:1!important;visibility:visible!important;transform:none!important;font-size:min(6.8vw,5rem)}
-/* Each session opens from a sticker, a ticket or the standalone poster. */
+/* Event sessions open from the archive. The floating logos are ordinary links. */
 .session-open, .session-close, .session-return, .session-hit, .poster-button{
   margin:0;padding:0;color:inherit;border:none;background:none;font:inherit;text-align:inherit
 }
 .session-hit{position:absolute;inset:0;z-index:12;width:100%;height:100%;border-radius:5.8cqw;pointer-events:auto}
-.deepmind .session-hit{border-radius:100vmax}
+.decal a.lift{pointer-events:auto;border-radius:2cqw}
+.decal a.lift:focus-visible{outline:3px solid var(--red);outline-offset:5px}
+.decal.deepmind a.lift,.decal.devcon a.lift{border-radius:100vmax}
 .session-hit:disabled{pointer-events:none}
 .fanned .ticket{pointer-events:auto}
 .gemini-pass .face .brand{font-size:3.88cqw}
@@ -437,6 +439,19 @@ html.reading-session{overflow:hidden;overscroll-behavior:none}
 .session-names a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:inherit;border-radius:.14em;cursor:pointer}
 .session-names a span{cursor:inherit}
 .session-names a:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
+.gemini-names li:nth-child(4){--angle:3deg;color:#9b365c}
+@media(min-width:741px){
+  .gemini-names{flex-wrap:wrap;gap:1.3rem clamp(1.5rem,3.2vw,5rem)}
+  .gemini-names li{font-size:clamp(1.65rem,2.94vw,4.1rem)}
+}
+@media(min-width:741px) and (max-width:980px){
+  .gemini-names{display:grid;grid-template-columns:auto auto;justify-items:center;column-gap:6vw}
+  .gemini-names li{font-size:3.65vw}
+}
+@media(max-width:740px){
+  .gemini-names li:nth-child(3){margin-left:14%}
+  .gemini-names li:nth-child(4){margin-right:5%}
+}
 /* Session photography */
 .recap{width:min(calc(100% - 2 * var(--pad)),80rem);margin:0 auto clamp(2.35rem,4.5vw,4.6rem);--recap-blue:#133eb3;--photo-h:min(47vw,54svh,36rem)}
 .recap header,.recap nav{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
@@ -518,7 +533,6 @@ html.reading-session{overflow:hidden;overscroll-behavior:none}
 @media(max-width:760px){.recap .full-album{margin-top:.08rem}.recap{margin-bottom:1.65rem}}
 /* Road to Devcon */
 .session-paper[hidden]{display:none!important}
-.devcon .session-hit{border-radius:100vmax}
 .devcon-pass .kind{color:#5238a2;font-size:3.35cqw}
 #devcon .session-open,.road-paper .session-kicker{color:#5937a0}
 .road-paper{--blue:#533699}
@@ -585,7 +599,6 @@ html.reading-session{overflow:hidden;overscroll-behavior:none}
 .mumbai .session-question .guest{display:inline;color:var(--blue);font:inherit;font-weight:700;white-space:normal;min-height:auto;margin:0}
 article .session-open{color:var(--color)}
 article .session-open svg{flex:none}
-.gdg .session-hit,.goa .session-hit,.aws .session-hit{border-radius:2cqw}
 .dispatch{--blue:#11634b;--tint:#fff0cd}
 .bedrock-paper{--blue:#925100;--tint:#ffe7bd}
 .antigravity-paper{--blue:#523bb8;--tint:#e8e4ff}
@@ -732,14 +745,14 @@ html:not(.running) .sound-print{border-radius:.8em}
     <div id="lid" class="rig" aria-hidden="true">
       <img src="assets/aluminium.webp" width="2400" height="1800" alt="" decoding="async">
     </div>
-    <div id="stickers" role="group" aria-label="The red Queenstack symbol and stickers for Queen’s University Belfast, Google Developer Groups, Google DeepMind, AWS, Devcon and Hacker House Goa land on a silver laptop.">
+    <div id="stickers" role="group" aria-label="Official websites">
       <div class="decal central" data-name="queenstack"><div class="drift"><div class="lift"><img class="backing" src="assets/queenstack-sticker.svg" alt=""><span class="relief"><img src="assets/queenstack-3d-left.webp" alt=""><img src="assets/queenstack-3d-right.webp" alt=""></span></div></div></div>
-      <div class="decal qub" data-name="qub"><div class="drift"><div class="lift"><img src="assets/qub.svg" alt=""></div></div></div>
-      <div class="decal goa" data-name="goa"><div class="drift"><div class="lift"><img src="assets/hacker-house-goa.png" alt=""><button type="button" data-event="goa" class="session-hit" aria-haspopup="dialog" aria-controls="gemini-session" aria-label="Open the Hacker House Goa postcard"></button></div></div></div>
-      <div class="decal gdg" data-name="gdg"><div class="drift"><div class="lift"><img src="assets/gdg-sticker.svg" alt=""><button type="button" data-event="devfest" class="session-hit" aria-haspopup="dialog" aria-controls="gemini-session" aria-label="Open DevFest Gandhinagar"></button></div></div></div>
-      <div class="decal aws" data-name="aws"><div class="drift"><div class="lift"><img src="assets/aws-sticker.svg" alt=""><button type="button" data-event="bedrock" class="session-hit" aria-haspopup="dialog" aria-controls="gemini-session" aria-label="Open AI for Security Beginners"></button></div></div></div>
-      <div class="decal deepmind" data-name="deepmind"><div class="drift"><div class="lift"><img src="assets/google-deepmind.svg" alt=""><button type="button" data-event="gemini" class="session-hit" aria-haspopup="dialog" aria-controls="gemini-session" aria-label="Open the Google DeepMind session, Build with Gemini 4"></button></div></div></div>
-      <div class="decal devcon" data-name="devcon"><div class="drift"><div class="lift"><img src="assets/devcon-diamond.svg" alt=""><button type="button" class="session-hit" data-event="devcon" aria-haspopup="dialog" aria-controls="gemini-session" aria-label="Open Road to Devcon"></button></div></div></div>
+      <div class="decal qub" data-name="qub"><div class="drift"><a class="lift" href="https://www.qub.ac.uk/india/" target="_blank" rel="noopener noreferrer" aria-label="Queen’s University Belfast, GIFT City (opens in a new tab)"><img src="assets/qub.svg" alt=""></a></div></div>
+      <div class="decal goa" data-name="goa"><div class="drift"><a class="lift" href="https://hhgoa.com/" target="_blank" rel="noopener noreferrer" aria-label="Hacker House Goa (opens in a new tab)"><img src="assets/hacker-house-goa.png" alt=""></a></div></div>
+      <div class="decal gdg" data-name="gdg"><div class="drift"><a class="lift" href="https://gdg.community.dev/" target="_blank" rel="noopener noreferrer" aria-label="Google Developer Groups (opens in a new tab)"><img src="assets/gdg-sticker.svg" alt=""></a></div></div>
+      <div class="decal aws" data-name="aws"><div class="drift"><a class="lift" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer" aria-label="Amazon Web Services (opens in a new tab)"><img src="assets/aws-sticker.svg" alt=""></a></div></div>
+      <div class="decal deepmind" data-name="deepmind"><div class="drift"><a class="lift" href="https://deepmind.google/" target="_blank" rel="noopener noreferrer" aria-label="Google DeepMind (opens in a new tab)"><img src="assets/google-deepmind.svg" alt=""></a></div></div>
+      <div class="decal devcon" data-name="devcon"><div class="drift"><a class="lift" href="https://devcon.org/" target="_blank" rel="noopener noreferrer" aria-label="Devcon (opens in a new tab)"><img src="assets/devcon-diamond.svg" alt=""></a></div></div>
     </div>
     <p class="note">We bring students and developers from Ahmedabad and Gandhinagar together for hands-on workshops and meetups.</p>
     <div id="strap" class="rig" aria-hidden="true"><img src="assets/lanyard.webp" fetchpriority="low" decoding="async" width="2800" height="2100" alt=""></div>
@@ -869,7 +882,7 @@ html:not(.running) .sound-print{border-radius:.8em}
     <div class="progress" aria-hidden="true"></div>
   </div>
 </main>
-<!-- One shared session view for the sticker, archive ticket and year-end fan. -->
+<!-- One shared session view for the archive tickets and year-end fan. -->
 <dialog id="gemini-session" aria-labelledby="gemini-title">
   <button class="session-close" type="button" aria-label="Close session" autofocus>
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
@@ -886,10 +899,11 @@ html:not(.running) .sound-print{border-radius:.8em}
     </header>
     <section class="session-people" aria-labelledby="session-hosts">
       <h3 class="session-kicker" id="session-hosts">Behind the session</h3>
-      <ul class="session-names">
+      <ul class="session-names gemini-names">
         <li><a href="https://www.linkedin.com/in/nikhil-saraf-70984b200/" target="_blank" rel="noopener noreferrer" aria-label="Nikhil Saraf on LinkedIn (opens in a new tab)"><span>Nikhil Saraf</span></a></li>
         <li><a href="https://www.linkedin.com/in/nilay-chauhan/" target="_blank" rel="noopener noreferrer" aria-label="Nilay Chauhan on LinkedIn (opens in a new tab)"><span>Nilay Chauhan</span></a></li>
         <li><a href="https://www.linkedin.com/in/nomadicmehul/" target="_blank" rel="noopener noreferrer" aria-label="Mehul Patel on LinkedIn (opens in a new tab)"><span>Mehul Patel</span></a></li>
+        <li><a href="https://akshaynandwana.com/" target="_blank" rel="noopener noreferrer" aria-label="Akshay Nandwana’s website (opens in a new tab)"><span>Akshay Nandwana</span></a></li>
       </ul>
       <p>Together, they closed Chapter 2026 with Build with Gemini 4 at Queen’s GIFT City. It was the biggest turnout in Queenstack’s history.</p>
     </section>
@@ -1506,8 +1520,7 @@ function enterSession(trigger,remember=true){
   }
   for(const panel of Object.values(panels))panel.hidden=panel!==paper;
   session.setAttribute('aria-labelledby',key+'-title');
-  const sticker=trigger.closest('.decal');
-  originArt=sticker?sticker.querySelector('img'):active?$('.'+key+'-pass .poster img'):$('#'+key+' .poster-button img');
+  originArt=active?$('.'+key+'-pass .poster img'):$('#'+key+' .poster-button img');
   fromArchive=remember;
   archiveY=scrollY;
   archiveTravel=active?travel:0;
@@ -1565,7 +1578,7 @@ function returnToArchive(){
     exitSession();
   }
 }
-document.querySelectorAll('[aria-controls="gemini-session"]').forEach(el=>el.addEventListener('click',()=>enterSession(el)));
+document.querySelectorAll('button[aria-controls="gemini-session"]').forEach(el=>el.addEventListener('click',()=>enterSession(el)));
 $('.session-close').addEventListener('click',returnToArchive);
 document.querySelectorAll('.session-return').forEach(btn=>btn.addEventListener('click',returnToArchive));
 session.addEventListener('cancel',e=>{e.preventDefault();returnToArchive()});
