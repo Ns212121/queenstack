@@ -61,6 +61,8 @@ body{background:var(--paper);color:var(--ink);font:1rem/1.5 "DM Sans",Arial,sans
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.052em;line-height:1.08}
 :root{--r:1;--travel:9.45}
 html,body{background:var(--bg)}
+html{scrollbar-gutter:stable}
+.running main{overflow-anchor:none}
 img{display:block;max-width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 main{position:relative;contain:style}
 #stage{background:radial-gradient(ellipse at 48% 48%,#fffcf6 10%,#f8f4ec 53%,#efe7db);isolation:isolate;position:relative}
@@ -68,9 +70,12 @@ main{position:relative;contain:style}
 .daylight{background:linear-gradient(121deg,#d7cbb899 -9%,transparent 22%,#fff7 29%,transparent 42%,transparent 75%,#d8c5ac44 90%,#fff2 97%),linear-gradient(171deg,#fff9,transparent 27%);z-index:-1}
 #wash{background:radial-gradient(ellipse at 26% 53%,var(--ink-tone,transparent),transparent 75%);opacity:0;z-index:-1}
 #stage::after,.face::after{content:"";background-image:url(assets/pulp.webp);opacity:.046;z-index:18}
+/* Keep the paper grain on the stationary background, underneath moving artwork. */
+.running #stage::after{z-index:-2}
 #opening{position:relative;width:100%;text-align:center}
 h1{width:var(--brand-width,69vw);position:relative;margin-inline:auto;aspect-ratio:1460/204}
 .title-art{position:absolute;inset:0 0 0 15.7534%;filter:drop-shadow(0 .14vw .1vw #59000140) drop-shadow(.14vw .5vw .53vw #56000517);transform-origin:left}
+.title-art picture,.rig picture{display:contents}
 .title-art:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 30%,#fff8 50%,transparent 68%) 140% center/220% 100%;mask:url(assets/queenstack-3d-type.webp) center/100% no-repeat;opacity:0}
 #opening p,.note{font-size:clamp(1.07rem,1.51vw,1.65rem);line-height:1.36;color:var(--secondary);letter-spacing:-.025em;text-align:center;text-wrap:balance}
 #opening strong{color:var(--ink)}
@@ -98,7 +103,7 @@ small a{color:inherit;text-underline-offset:.16em}
 @supports (height:100dvh){
   .running main{height:calc(var(--travel) * 100svh + 100dvh)}
 }
-.running #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
+.running #stage{contain:layout paint;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
 .running #opening,.running #opening p,.running h1,.scroll,.rig,.note,.decal,.progress,.running article,.running footer,#deck,.pass,.link{position:absolute;left:0;top:0}
 .running h1{left:50%;translate:-50% -50%;top:var(--logo-y)}
 .running #opening p{left:50%;translate:-50% -50%;width:min(69%,48em);top:var(--line-y)}
@@ -109,18 +114,20 @@ small a{color:inherit;text-underline-offset:.16em}
 .running .rig,.running .note,.running #stickers,.running #deck,.running .progress{display:block}
 .running .rig{pointer-events:none;transform-origin:19.85% 95.7%;width:var(--rig);aspect-ratio:4/3}
 .rig img{width:100%}
-#lid{filter:drop-shadow(.2vw .85vw 1.3vw #28232b22)}
+#lid{filter:drop-shadow(.15vw .55vw .58vw #28232b22)}
 #strap{z-index:5;filter:drop-shadow(.1vw .34vw .2vw #15121651)}
 .note{left:50%;top:8.4%;translate:-50% -50%;width:min(80%,34em);max-width:47rem;font-size:clamp(1rem,1.36vw,1.46rem)}
 .progress{height:3px;width:100%;background:var(--red);z-index:50;transform:scaleX(0);transform-origin:left;pointer-events:none}
-.decal{container-type:inline-size;transform-origin:center;will-change:transform}
+.running #stickers{position:absolute;inset:0;z-index:3;transform-origin:0 0;pointer-events:none}
+.decal{container-type:inline-size;transform-origin:center;pointer-events:auto}
+.running .rig,.running .pass{will-change:transform}
 .drift,.lift,.decal img,.relief{display:block;position:absolute;inset:0;width:100%;height:100%}
 .decal .lift{transition:transform .28s cubic-bezier(.2,.75,.25,1),filter .26s}
 .decal .drift{filter:drop-shadow(0 1px .75px #16192058) drop-shadow(0 10px 10px #16151b2e)}
 .decal.central .drift{filter:drop-shadow(.08vw .18vw .12vw #4314144a) drop-shadow(0 4px 4px #52141824)}
-.decal.landed .drift{filter:drop-shadow(0 1px 1px #16192055)}
-@media (pointer:coarse),(max-width:760px){
-  #lid,#strap{filter:none}
+.decal.landed .drift{filter:none}
+@media (pointer:coarse),(max-width:760px),(min-resolution:1.75dppx){
+  #lid,#strap,.title-art{filter:none}
   .decal .drift,.decal.central .drift{filter:drop-shadow(0 4px 4px #16151b36)}
 }
 .reading-session .scroll i:after,.scroll.rest i:after{animation-play-state:paused}
@@ -148,11 +155,19 @@ small a{color:inherit;text-underline-offset:.16em}
 .pass{width:var(--pw);aspect-ratio: .704;container-type:inline-size;transform-origin:center}
 .link{width:calc(.132 * var(--pw));transform-origin:50% 7.15%;z-index:10;filter:drop-shadow(1px 2px 1px #20040b77)}
 .plastic,.face{position:absolute;inset:0;border-radius:5.8cqw}
-.plastic{transform-origin:center;transform-style:preserve-3d}
-.face{isolation:isolate;overflow:hidden;background:linear-gradient(128deg,#fffefb,var(--paper) 68%,#f8f2e9);color:var(--ink);box-shadow:0 0 0 1px #37373726,inset 1px .31cqw 0 #ffffffcb,inset 0 -.55cqw .32cqw #87453038,0 .5cqw .12cqw #cb3d28,0 .84cqw .7cqw #4e1c131a,0 3cqw 4.5cqw #391c1321,1.6cqw 8cqw 11cqw #32170f12;backface-visibility:hidden;transform:translateZ(.26cqw)}
-.face::after,.face::before{position:absolute;inset:0;pointer-events:none}
+.plastic{transform-origin:center}
+.face{isolation:isolate;overflow:hidden;background:linear-gradient(128deg,#fffefb,var(--paper) 68%,#f8f2e9);color:var(--ink);box-shadow:0 0 0 1px #37373726,inset 1px .31cqw 0 #ffffffcb,inset 0 -.55cqw .32cqw #87453038,0 .5cqw .12cqw #cb3d28,0 .84cqw .7cqw #4e1c131a,0 3cqw 4.5cqw #391c1321,1.6cqw 8cqw 11cqw #32170f12;backface-visibility:hidden}
+.face::after,.glint{position:absolute;inset:0;pointer-events:none}
 .face::after{opacity:.054}
-.face::before{content:"";z-index:8;background:linear-gradient(122deg,transparent 22%,#ffffff09 34%,#fff4 45%,#ffffff19 50%,transparent 64%) center/100% 145%;right:auto;width:260%;transform:translateX(calc(-.615385 * var(--glint,100%)))}
+.glint{z-index:8;background:linear-gradient(122deg,transparent 22%,#ffffff09 34%,#fff4 45%,#ffffff19 50%,transparent 64%) center/100% 145%;right:auto;width:260%;transform:translateX(-61.5385%)}
+/* One soft outer shadow per ticket on dense displays, with the red paper edge intact. */
+@media (pointer:coarse),(max-width:760px),(min-resolution:1.75dppx){
+  .ticket .face{box-shadow:0 0 0 1px #37373726,inset 0 -.55cqw .32cqw #87453038,0 .5cqw .12cqw #cb3d28,0 2.6cqw 4cqw #391c1326}
+  .glint{display:none}
+  .pass .face.red{box-shadow:inset 0 .4cqw .18cqw #ffb9a8,0 .6cqw 0 #8b0404,0 2.8cqw 4.8cqw #4a131929}
+  .decal.landed .drift{filter:none}
+  .title-art:after{display:none}
+}
 .face.red{background:radial-gradient(ellipse at 15% 10%,#ff2819,transparent 59%),linear-gradient(145deg,#ec1217,#ce0011 49%,#ac0006 86%,#c00509);color:white;box-shadow:0 0 0 1px #7d010538,inset .27cqw .38cqw .19cqw #ffb9a8,inset -.15cqw -.3cqw .22cqw #55010166,0 .6cqw 0 #8b0404,0 1cqw 1cqw #22030620,0 4cqw 7cqw #4a131926,1.5cqw 8cqw 13cqw #22030622}
 .slot{position:absolute;left:40%;top:4.5%;width:20%;height:3.25%;background:#ebe4d9;border-radius:99px;box-shadow:inset 0 .8cqw .55cqw #0006,0 .25cqw .16cqw #fff8}
 .face .brand{position:absolute;top:12.3%;left:8%;font:700 4.43cqw var(--display);letter-spacing:-.055em}
@@ -310,6 +325,9 @@ a:hover,a:focus-visible{color:var(--red)}
   .keepsake,.keepsake *{cursor:var(--arrow),pointer}
 }
 @media(prefers-reduced-motion:reduce){.folio{transition:none}}
+@media (pointer:coarse),(max-width:760px),(min-resolution:1.75dppx){
+  .slip,.slip.reverse-side{filter:drop-shadow(0 .5cqw .12cqw #852214) drop-shadow(.65cqw 2cqw 2cqw #47251129)}
+}
 html:not(.running) #chapter-2027,html:not(.running) .next-copy{visibility:visible!important;opacity:1!important;transform:none!important}
 html:not(.running) .end-brand{opacity:1!important;visibility:visible!important;transform:none!important;font-size:min(6.8vw,5rem)}
 /* Event sessions open from the archive. The floating logos are ordinary links. */
@@ -738,12 +756,12 @@ html:not(.running) .sound-print{border-radius:.8em}
     <div class="daylight" aria-hidden="true"></div>
     <div id="wash" aria-hidden="true"></div>
     <header id="opening">
-      <h1><span class="title-art"><img src="assets/queenstack-3d-type.webp" width="3075" height="510" alt="Queenstack Community" fetchpriority="high"></span></h1>
+      <h1><span class="title-art"><picture><source media="(max-width: 650px)" srcset="assets/queenstack-3d-type-sm.webp"><img src="assets/queenstack-3d-type.webp" width="3075" height="510" alt="Queenstack Community" fetchpriority="high"></picture></span></h1>
       <p>A student-led initiative at <strong>Queen’s University Belfast, GIFT City</strong></p>
     </header>
     <div class="scroll" aria-hidden="true"><span>Scroll into 2027</span><i></i></div>
     <div id="lid" class="rig" aria-hidden="true">
-      <img src="assets/aluminium.webp" width="2400" height="1800" alt="" decoding="async">
+      <picture><source media="(max-width: 650px)" srcset="assets/aluminium-sm.webp"><img src="assets/aluminium.webp" width="2400" height="1800" alt="" decoding="async"></picture>
     </div>
     <div id="stickers" role="group" aria-label="Official websites">
       <div class="decal central" data-name="queenstack"><div class="drift"><div class="lift"><img class="backing" src="assets/queenstack-sticker.svg" alt=""><span class="relief"><img src="assets/queenstack-3d-left.webp" alt=""><img src="assets/queenstack-3d-right.webp" alt=""></span></div></div></div>
@@ -755,7 +773,7 @@ html:not(.running) .sound-print{border-radius:.8em}
       <div class="decal devcon" data-name="devcon"><div class="drift"><a class="lift" href="https://devcon.org/" target="_blank" rel="noopener noreferrer" aria-label="Devcon (opens in a new tab)"><img src="assets/devcon-diamond.svg" alt=""></a></div></div>
     </div>
     <p class="note">We bring students and developers from Ahmedabad and Gandhinagar together for hands-on workshops and meetups.</p>
-    <div id="strap" class="rig" aria-hidden="true"><img src="assets/lanyard.webp" fetchpriority="low" decoding="async" width="2800" height="2100" alt=""></div>
+    <div id="strap" class="rig" aria-hidden="true"><picture><source media="(max-width: 650px)" srcset="assets/lanyard-sm.webp"><img src="assets/lanyard.webp" fetchpriority="low" decoding="async" width="2800" height="2100" alt=""></picture></div>
     <div id="deck">
       <div id="cover" class="pass">
         <div class="plastic">
@@ -1199,7 +1217,8 @@ function visible(el,value){
   const opacity=clamp(value);
   if(opacities.get(el)===opacity)return;
   opacities.set(el,opacity);
-  el.style.visibility=opacity>.0004?'visible':'hidden';
+  const visibility=opacity>.0004?'visible':'hidden';
+  if(el.style.visibility!==visibility)el.style.visibility=visibility;
   el.style.opacity=opacity;
 }
 // The archive gains one beat per additional ticket.
@@ -1214,7 +1233,8 @@ keepsake.addEventListener('click',()=>{
 // Keep the laptop and finale at their original pace. Shorten only the
 // distance between events. Both scrolling and bookmarks use this mapping.
 const firstPass=5.27, lastPass=firstPass+(stories.length-1)*interval;
-const pace=.70, stackLength=(lastPass-firstPass)*pace;
+// Leave reading time between cards without a long frozen interval.
+const pace=.62, handoff=.86, stackLength=(lastPass-firstPass)*pace;
 const distanceFor=t=>t-(1-pace)*max(0,min(t,lastPass)-firstPass);
 const timeFor=d=>d+(1/pace-1)*max(0,min(d-firstPass,stackLength));
 const sceneLength=distanceFor(total);
@@ -1299,6 +1319,7 @@ const decals=[...document.querySelectorAll('.decal')].map(el=>{
   return {el,u,v,w,ratio,rotEnd,skew,depth,start,stop,wide,tall,name:el.dataset.name};
 });
 let W,H,S,headlineWidth,headlineY,portrait,active=false,hRef,wideCard,cardW,cardH,cardX,cardY,storyY,travel;
+let grouped=false;
 let p=0,queued=0,prev=0,refreshNeeded=true,pointerX=0,pointerY=0,aimX=0,aimY=0,first=true;
 // Animate the selected artwork into the session, keeping the archive in place.
 const session=$('#gemini-session'),portal=$('.portal');
@@ -1504,6 +1525,7 @@ function positionRecap(){
 
 function enterSession(trigger,remember=true){
   if(session.open)return;
+  if(queued){cancelAnimationFrame(queued);queued=0;prev=0}
   const id=++transitionId;
   if(closing)clearExit();
   opener=trigger;
@@ -1682,25 +1704,26 @@ function mountGallery(gallery){
 
 function measure(){
   refreshNeeded=false;
+  grouped=false;
   portrait=narrow.matches;
-  active=!still.matches && (portrait ? innerHeight>=610 : innerHeight>=470);
+  active=!still.matches && innerWidth>=335 && (portrait ? innerHeight>=610 : innerHeight>=470);
   root.classList.toggle('running',active);
   if(!active){keepsake.disabled=false;return}
   W=stage.clientWidth;H=stage.clientHeight;
   const maxText=max(...stories.map(s=>s.offsetHeight));
-  if((portrait && (H-maxText<272 || W<335))||(!portrait&&maxText>.79*H)){
+  if((portrait && (H-maxText<272 || W<335 || H<610))||(!portrait&&(maxText>.79*H || H<470))){
     active=false;keepsake.disabled=false;root.classList.remove('running');return
   }
   // Use the stable stage as the ruler. Browser toolbar resizes should not
   // skip a scene, even at the end of a long mobile swipe.
-  travel=max(1,Math.min(track.offsetHeight-document.documentElement.clientHeight,H*sceneLength));
+  travel=max(1,H*sceneLength);
   headlineWidth=portrait?min(W*.92,820):min(W*.635,1.29*H,1240);
   headlineY=portrait?H*.464:H*.45;
   set(root,'--brand-width',headlineWidth+'px');
   set(root,'--logo-y',headlineY+'px');
   set(root,'--line-y',(headlineY+max(headlineWidth*.102,portrait?66:62))+'px');
   S=min(W*(portrait?.87:.90),H*1.004,1480);
-  hRef=min(1600,max(960,W*1.1));
+  hRef=min(1600,max(560,S*1.34));
   set(root,'--rig',hRef+'px');
   wideCard=min(W*.69,H*.451,640);
   if(portrait){
@@ -1728,6 +1751,22 @@ function measure(){
     d.el.style.height=d.basis/d.ratio+'px';
   }
 }
+// Once every decal has landed, the seven stickers form one rigid surface.
+// Move the parent through the zoom. Rebuild the local poses only when needed.
+const originX=.1985, originY=.71775;
+const landingTime=max(...decals.map(d=>d.stop));
+function attachDecals(){
+  for(const d of decals){
+    const x=(d.u-originX)*S-d.basis/2, y=(d.v-originY)*S-d.basis/d.ratio/2;
+    move(d.el,tr(x,y)+rot(d.rotEnd)+' scale('+(S*d.w/d.basis)+') matrix(1,0,'+d.skew+','+d.depth+',0,0)');
+    d.el.classList.add('landed');
+    d.landed=true;
+    d.z=d.name==='queenstack'?3:2;
+    d.el.style.zIndex=d.z;
+  }
+  visible(white,1);visible(front,0);
+  grouped=true;
+}
 function drawLaptop(t){
   const travelIn=ease(t,.026,1.05),out=1-travelIn;
   const angle=ease(t,.68,2.75);
@@ -1752,9 +1791,8 @@ function drawLaptop(t){
   const focusY=mix(centerY+.249*S+parked[1],H*.516,zoom)-pulse(zoom)*.064*S;
   const clipX=zoom ? focusX-cardOffset[0] : centerX+offset[0];
   const clipY=zoom ? focusY-cardOffset[1]-lift*H*.59 : centerY+offset[1];
-  const origin=[.1985,.71775];
   function placeRig(el,x,y,rotation,k){
-    move(el,tr(x-hRef*origin[0],y-hRef*origin[1])+rot(rotation)+' scale('+(scale*k/hRef)+')')
+    move(el,tr(x-hRef*originX,y-hRef*originY)+rot(rotation)+' scale('+(scale*k/hRef)+')')
   }
   visible(lid,travelIn===0?0:1-ease(t,4.19,4.98));
   if(travelIn>0&&t<4.98)placeRig(lid,clipX,clipY,roll,1);
@@ -1763,11 +1801,17 @@ function drawLaptop(t){
   visible(stickers,1-ease(t,4.19,4.98));
   if(t>=4.98){
     visible(white,0);visible(front,0);
+    grouped=false;
+  }else if(t>=landingTime){
+    if(!grouped)attachDecals();
+    move(stickers,tr(clipX,clipY)+rot(roll)+' scale('+(scale/S)+')');
   }else{
+    grouped=false;
+    move(stickers,'none');
     for(const [i,d] of decals.entries()){
       const [x,y,startSize,a]=d.from;
       const local=step(t,d.start,d.stop),land=smooth(local),alt=pulse(local),flat=ease(local,.52,1);
-      const [dx,dy]=turn((d.u-origin[0])*scale,(d.v-origin[1])*scale,roll);
+      const [dx,dy]=turn((d.u-originX)*scale,(d.v-originY)*scale,roll);
       const breath=i?min(7,H*.008)*idle:0;
       const waveX=aimX*(i%2?1:-1)*breath;
       const waveY=aimY*(i%3===0?-1:1)*breath;
@@ -1805,9 +1849,13 @@ function drawLaptop(t){
 }
 function positionPass(pass,x,y,w,r,flip,glint=100,lean=0){
   move(pass,tr(x-wideCard/2,y-wideCard/1.408)+rot(r)+' scale('+w/wideCard+')');
-  move(pass.firstElementChild,'perspective('+(wideCard*4.3)+'px) rotateX('+lean+'deg) rotateY('+flip+'deg)');
-  if(pass.glint!==glint){
-    set(pass,'--glint',glint+'%');
+  // Keep the badge flip, but avoid projecting every incoming ticket into 3D on phones.
+  if(compactFx.matches && pass!==cover)lean=0;
+  move(pass.firstElementChild,flip||abs(lean)>.001?
+    'perspective('+(wideCard*4.3)+'px) rotateX('+lean+'deg) rotateY('+flip+'deg)':'none');
+  // Updating an inherited property on a ticket used to restyle the whole subtree.
+  if(!compactFx.matches && pass.glint!==glint){
+    pass.shine.style.transform='translateX('+(-.615385*glint)+'%)';
     pass.glint=glint;
   }
 }
@@ -1817,6 +1865,13 @@ reverse.className='pass reverse';
 reverse.setAttribute('aria-hidden','true');
 reverse.innerHTML='<div class="plastic"><div class="face red"><div class="slot"></div><img class="stamp" src="assets/queenstack-mark.svg" alt=""><div class="barcode"></div></div></div>';
 cover.before(reverse);
+const compactFx=matchMedia('(pointer:coarse),(max-width:760px),(min-resolution:1.75dppx)');
+for(const pass of [cover,reverse,...passes]){
+  const shine=document.createElement('span');
+  shine.className='glint';
+  pass.querySelector('.face').append(shine);
+  pass.shine=shine;
+}
 const settle=stories.map((_,i)=>firstPass+i*interval);
 const pick=new Float64Array(stories.length);
 let tone, fanLayout;
@@ -1868,25 +1923,29 @@ function drawArchive(t,lead){
   visible(meta,ease(t,4.68,5.08)*(1-out));
   let peak=0,current=0;
   for(let i=last;i>=0;i--){
-    pick[i]=i?ease(t,settle[i]-.59,settle[i]):ease(t,4.678,5.095);
+    pick[i]=i?ease(t,settle[i]-handoff,settle[i]):ease(t,4.678,5.095);
     const accent=pick[i]*(i===last?1-out:1-pick[i+1]);
     if(accent>=peak){peak=accent;current=i}
   }
   if(tone!==current){tone=current;set(wash,'--ink-tone',stories[current].dataset.paper)}
   visible(wash,peak*peak*.68);
   // Walking from the back keeps a running depth without slicing arrays.
+  // Retain the upper part of the stack. The complete set spreads out in the finale.
+  const depthLimit=compactFx.matches?2:3;
   let behind=0;
   for(let i=last;i>=0;i--){
     const a=stories[i],pass=passes[i];
     const arrive=pick[i],exit=i===last?out:pick[i+1];
-    const depth=min(behind,5);
+    const depth=min(behind,depthLimit),occluded=behind>=depthLimit+1;
     behind+=arrive;
     // Finish the text reveal even when scrolling stops mid-transition.
     const selected=arrive >= (i===0?.40:.535) && exit<.535;
-    a.classList.toggle('showing',selected);
+    if(a.classList.contains('showing')!==selected)a.classList.toggle('showing',selected);
     canReadPass(i,selected && flip>=.5,spread>.95 && !leave);
     const progress=i?arrive:turnPage;
-    const live=i?arrive>0:flip>=.5;
+    // Older passes share the bottom pose and are completely covered.
+    // Restore all eight before the fan starts moving.
+    const live=(i?arrive>0:flip>=.5) && (!occluded || spread>0);
     visible(pass,live?1:0);
     if(!live)continue;
     const startX=i?cardX+W*(portrait?.94:.095)*(1-progress):midX;
@@ -1906,29 +1965,38 @@ function drawArchive(t,lead){
   }
   visible(end,ease(finale,9.43,9.9));
   move(end,tr(0,34*(1-spread)));
-  end.style.pointerEvents=spread>.9?'auto':'none';
+  const endEvents=spread>.9?'auto':'none';
+  if(end.style.pointerEvents!==endEvents)end.style.pointerEvents=endEvents;
 }
 let lead, lastScene=-1;
 function archiveFrame(t){
   // Between cards the scene is stationary, even though the bar is moving.
   if(t<firstPass||t>lastPass)return t;
   const i=Math.floor((t-firstPass)/interval);
-  return t<=settle[i]+interval-.59?settle[i]:t;
+  return t<=settle[i]+interval-handoff?settle[i]:t;
 }
 function draw(clock){
   queued=0;
   if(document.hidden||session.open){prev=0;return}
   const remeasure=refreshNeeded;
-  if(remeasure)measure();
+  if(remeasure){
+    const oldHeight=active?H:0;
+    measure();
+    // A window resize should keep the current card on screen.
+    if(active&&oldHeight&&oldHeight!==H&&!closing){
+      window.scrollTo(0,Math.round(distanceFor(p)*H));
+    }
+  }
   if(!active){prev=0;return}
   const ratio=clamp(scrollY/travel);
   const target=timeFor(ratio*sceneLength);
   const dt=prev?max(1,min(64,clock-prev)):16;
   const old=p, delta=target-p;
-  // Follow a finger and scrollbar jumps directly. Smooth only short wheel
-  // movements, with a bounded lag even if frames are dropped.
-  const direct=remeasure||coarse.matches||abs(delta)>.42||abs(delta)<.001;
-  p=direct?target:target-Math.sign(delta)*min(.105,abs(delta)*Math.exp(-dt/32));
+  // Use native scroll progress for touch, keyboard jumps and fast wheels.
+  // Cap the fine-pointer easing tail in CSS pixels, including on tall displays.
+  const gap=abs(delta)*H;
+  p=remeasure||coarse.matches||gap>140||gap<.75 ? target :
+    target-Math.sign(delta)*min(32/H,abs(delta)*Math.exp(-dt/24));
   let tracking=false;
   if(p<.72){
     const approach=(a,b)=>abs(a-b)<.004?b:mix(a,b,1-Math.exp(-dt/55));
@@ -1947,18 +2015,31 @@ function draw(clock){
   }
   move(bar,'scaleX('+ratio+')');
   if(first){first=false;if(p<.04 && !location.hash)appear()}
+  else if(p>.04&&introEffects.length)introEffects.splice(0).forEach(a=>a.cancel());
   prev=0;
   if(p!==target||tracking){prev=clock;schedule()}
 }
+const introEffects=[];
 function appear(){
   const items=[...document.querySelectorAll('.decal:not(.central) .lift')];
-  items.forEach((el,i)=>el.animate([{transform:'translateY(22px) rotate('+(i%2?-19:19)+'deg) scale(.78)',opacity:.12},{transform:'none',opacity:1}],{delay:50*i,duration:760,easing:'cubic-bezier(.16,.8,.3,1)',fill:'backwards'}));
-  for(const [i,el] of [header,scrollCue].entries())el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0px)'}],{duration:710,delay:i*340,easing:'ease-out',fill:'backwards'});
+  items.forEach((el,i)=>introEffects.push(el.animate([{transform:'translateY(22px) rotate('+(i%2?-19:19)+'deg) scale(.78)',opacity:.12},{transform:'none',opacity:1}],{delay:50*i,duration:760,easing:'cubic-bezier(.16,.8,.3,1)',fill:'backwards'})));
+  for(const [i,el] of [header,scrollCue].entries())introEffects.push(el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0px)'}],{duration:710,delay:i*340,easing:'ease-out',fill:'backwards'}));
 }
 function schedule(){if(!queued)queued=requestAnimationFrame(draw)}
 function resize(){refreshNeeded=true;schedule()}
 window.addEventListener('scroll',()=>{if(active&&!session.open)schedule()},{passive:true});
-window.addEventListener('resize',resize);
+// The address bar changes innerHeight during a mobile swipe, even when the
+// stage (100svh) did not resize. Read the stories only on real size changes.
+const stageObserver=new ResizeObserver(([entry])=>{
+  const {width,height}=entry.contentRect;
+  if(active&&(Math.round(width)!==W||Math.round(height)!==H))resize();
+});
+stageObserver.observe(stage);
+narrow.addEventListener('change',resize);
+compactFx.addEventListener('change',resize);
+window.addEventListener('resize',()=>{
+  if(!active&&!still.matches)resize();
+},{passive:true});
 window.addEventListener('pageshow',resize);
 window.addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse'||!active||session.open||p>=.72)return;
