@@ -1,0 +1,52 @@
+<svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" width="800" height="480">
+<title>Devcon 8 in Mumbai</title>
+<defs>
+  <linearGradient id="sky" x2="0.25" y2="1">
+    <stop stop-color="#fff0c7"/><stop offset=".78" stop-color="#ffad70"/><stop offset="1" stop-color="#ff8668"/>
+  </linearGradient>
+  <linearGradient id="water" x2="0" y2="1">
+    <stop stop-color="#b24a5c"/><stop offset="1" stop-color="#452b59"/>
+  </linearGradient>
+  <g id="spire">
+    <path d="M-20 104V32h40v72m-43-72v-6h46v6m-42-7Q-20 12-9 7Q-1 3 0-4Q3 3 9 7Q21 12 19 25Z"/>
+    <path d="M0-12V2" stroke="#472647" stroke-width="3"/>
+    <path d="M-13 73V44q4-12 8 0v29m10 0V44q4-12 8 0v29" fill="#ffbc7f"/>
+  </g>
+  <path id="window" d="M0 0v-59q0-14 11-20 11 6 11 20V0Z"/>
+  <path id="gull" d="M0 0Q16-4 27 6Q36-6 55-7Q36-3 27 14Q17 2 0 0" fill="#8f4141"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v480H0z"/>
+<circle cx="585" cy="236" r="164" fill="#fff5b4"/>
+<g fill="none" stroke="#fff5cb" stroke-width="2.5" opacity=".58">
+  <circle cx="585" cy="236" r="179"/><circle cx="585" cy="236" r="195"/><circle cx="585" cy="236" r="214"/>
+</g>
+<use href="#gull" transform="translate(305 90) scale(.74)"/>
+<use href="#gull" transform="translate(352 78) scale(.45)"/>
+<use href="#gull" transform="translate(363 105) scale(.61)"/>
+<path d="M0 353l52 2v-14h32v13h45v-8h91v7h38v-4h37v-15h25v8h17v-22h28v27h9v-13h38v-31h12v-10h20v50h9v-20h22v24h282v-12h18v-8h25v48H0Z" fill="#d76b58"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#40213d">
+  <text x="48" y="187" font-size="85" letter-spacing="-5.2" font-weight="700">Devcon 8</text>
+  <text x="48" y="269" font-size="91" font-family="Georgia,serif" font-weight="700" font-style="italic" letter-spacing="-5">Mumbai</text>
+</g>
+<path d="M0 365h800v115H0Z" fill="url(#water)"/>
+<path fill="#ffc077" d="M467 369h240l-149 9 122 8-183 9 151 6-93 7 96 9-137 14 57 2-67 15 139-18-70-2 115-12-81-7 123-13-116-6 104-6-81-7 67-8Z"/>
+<g fill="#472647">
+  <path fill-rule="evenodd" d="M412 364V224h80v-52h186v52h80v140H412ZM531 364v-65q0-46 54-68 54 22 54 68v65Z"/>
+  <use href="#spire" x="509" y="93"/><use href="#spire" x="661" y="93"/>
+  <use href="#spire" transform="translate(427 159) scale(.75)"/><use href="#spire" transform="translate(743 159) scale(.75)"/>
+  <path d="M482 171h206v11H482zM402 219h96v8h-96zM672 219h96v8h-96zM382 360h418v12H382z"/>
+  <path d="M529 170v-13h112v13m-115 0q5-32 10 0m98 0q5-32 10 0"/>
+</g>
+<g fill="#ffab71">
+  <use href="#window" x="427" y="347"/><use href="#window" x="459" y="347"/>
+  <use href="#window" x="689" y="347"/><use href="#window" x="721" y="347"/>
+</g>
+<g fill="none" stroke="#fc9c67" stroke-width="3">
+  <path d="M520 351v-53q0-55 65-80 65 25 65 80v53M497 349V191h176v158M511 203h148M412 238h76m194 0h76"/>
+  <path d="M30 386h237m-121 16h214m-286 18h120m74 15h87m379 12h94m-591 10h213" stroke-linecap="round"/>
+</g>
+<g fill="#382344">
+ <path d="M266 414h109l-21 14h-73zM325 403l-42-1 42-51zm5 0v-40l27 40z"/>
+ <path d="M11 459h129l-16 10H39zM67 452v-47l-45 47zm6 0v-62l42 62z"/>
+</g>
+</svg>

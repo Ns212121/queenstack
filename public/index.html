@@ -579,6 +579,14 @@ article .session-open svg{flex:none}
 .dispatch{--blue:#11634b;--tint:#fff0cd}
 .bedrock-paper{--blue:#925100;--tint:#ffe7bd}
 .antigravity-paper{--blue:#523bb8;--tint:#e8e4ff}
+.mumbai-paper{--blue:#993327;--tint:#ffdbb9}
+.cloud-paper{--blue:#104da5;--tint:#d7f2ff}
+.cloud-paper .session-question p{font-size:1.05rem;margin-top:1.1em;line-height:1.45}
+.cloud-agenda{margin:0}
+.cloud-agenda div+div{border-top:1px solid #cebfac;padding-top:1.05rem;margin-top:1.05rem}
+.cloud-agenda dt{color:var(--blue);font-weight:700;letter-spacing:-.02em;font-size:clamp(1rem,1.3vw,1.25rem)}
+.cloud-agenda dd{font-size:clamp(1.06rem,1.5vw,1.5rem);line-height:1.28;letter-spacing:-.03em;margin:.23em 0 0;text-wrap:pretty}
+@media(max-width:760px){.cloud-agenda{margin-top:1.6rem}}
 .dispatch-head{position:relative;background:linear-gradient(122deg,var(--tint),var(--trim));isolation:isolate}
 .dispatch-head:after{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/pulp.webp);mix-blend-mode:multiply;opacity:.08}
 .dispatch .session-small img,.goa-paper .session-small img{filter:none}
@@ -601,10 +609,10 @@ article .session-open svg{flex:none}
  .dispatch-story{margin-top:1.5rem}
 }
 /* The Goa pass and the open postcard share the same print. */
-.goa-pass .date{font-size:12.9cqw;top:62.5%;letter-spacing:-.07em}
-.goa-pass .kind{color:#923523}
-#goa .where{color:var(--color)}
-#goa .where span{color:var(--ink)}
+.goa-pass .date,.mumbai-pass .date{font-size:12.9cqw;top:62.5%;letter-spacing:-.07em}
+.goa-pass .kind,.mumbai-pass .kind{color:#923523}
+#goa .where,#mumbai .where{color:var(--color)}
+#goa .where span,#mumbai .where span{color:var(--ink)}
 .goa-paper{--blue:#973321}
 .coast{min-height:calc(100svh - 5rem);padding:clamp(6.6rem,12svh,10rem) var(--pad) clamp(2.3rem,6svh,5rem);display:grid;place-items:center}
 .postcard{margin:auto;width:min(100%,58rem,86svh);background:#fffcf2;padding:clamp(.5rem,1.05vw,1rem);box-shadow:0 1px 1px #543d2940,0 20px 42px -18px #49231966;transform:rotate(-2deg);isolation:isolate}
@@ -703,6 +711,13 @@ article .session-open svg{flex:none}
         <p><strong>Google DeepMind</strong>, the AI research lab behind Gemini, opened the workshop with a keynote. Then we watched a developer build a voice agent in 20 minutes and tried it ourselves.</p>
         <button data-event="gemini" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Inside the session <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
       </article>
+      <!-- https://devcon.org/en/past-events/ -->
+      <article id="mumbai" data-poster="mumbai" data-colour="#a53520" data-paper="#ffdfbe" data-type="Beyond campus">
+        <div class="where"><time datetime="2026-11-03">3</time>–<time datetime="2026-11-06">6 November</time><span>Mumbai, India</span></div>
+        <h3>Devcon 8<br> Mumbai</h3>
+        <p>Two weeks after Road to Devcon at GIFT City, Nikhil represented Queen’s in Mumbai and recorded <strong>Beyond Blockchain</strong> with Mati Gallardo and Rakshita Philip.</p>
+        <button data-event="mumbai" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Explore the podcast <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
+      </article>
       <!-- https://devfest.gdggandhinagar.dev/ -->
       <article id="devfest" data-poster="devfest" data-colour="#176944" data-paper="#fff1ce" data-type="Festival">
         <div class="where"><time datetime="2026-11-01">1 November</time><span>Gandhinagar</span></div>
@@ -722,6 +737,13 @@ article .session-open svg{flex:none}
         <h3>Road to<br> Devcon</h3>
         <p>What does Ethereum have to do with finance? <strong>Onchain Gujju</strong> joined us at GIFT City to explore that question ahead of Devcon 8 in Mumbai.</p>
         <button data-event="devcon" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Inside the session <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
+      </article>
+      <!-- https://luma.com/jxmuwgo1 -->
+      <article id="cloud" data-poster="cloud" data-colour="#084ba1" data-paper="#d9edff" data-type="CNCG">
+        <div class="where"><time datetime="2026-09-05">5 September</time><span>QUB GIFT City</span></div>
+        <h3>Cloud Native<br> Day</h3>
+        <p>How do you find out why an AI agent made a bad decision? <strong>CNCG Gandhinagar</strong> brought that question to Queen’s for a day of talks on running software in the cloud.</p>
+        <button data-event="cloud" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Explore the talks <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
       </article>
       <!-- https://www.meetup.com/awsaimlindia/events/315544323/ -->
       <article id="bedrock" data-poster="bedrock" data-colour="#964100" data-paper="#ffe8d8" data-type="Meetup">
@@ -897,9 +919,9 @@ article .session-open svg{flex:none}
         <div><dt>Hosts</dt><dd><a href="https://www.linkedin.com/company/onchain-gujju/" target="_blank" rel="noopener noreferrer">Onchain Gujju</a>, <a href="https://www.linkedin.com/in/nikhil-saraf-70984b200/" target="_blank" rel="noopener noreferrer">Nikhil Saraf</a>, <a href="https://luma.com/user/usr-V2Y9F0AJd1tanhQ" target="_blank" rel="noopener noreferrer">Pratik P Sampagavi</a>, <a href="https://www.linkedin.com/in/akshit-mokani/" target="_blank" rel="noopener noreferrer">Akshit Mokani</a> and <a href="https://www.linkedin.com/in/lokesh-joshi-blockchain/" target="_blank" rel="noopener noreferrer">Lokesh Joshi</a></dd></div>
       </dl>
     </section>
-    <section class="session-program mumbai" aria-labelledby="mumbai-title">
+    <section class="session-program mumbai" aria-labelledby="episode-title">
       <div class="session-question">
-        <h3 id="mumbai-title">From GIFT City<br>to <span>Mumbai</span></h3>
+        <h3 id="episode-title">From GIFT City<br>to <span>Mumbai</span></h3>
         <p><a class="guest" href="https://x.com/nikhil_saraf__" target="_blank" rel="noopener noreferrer">Nikhil</a> travelled to Devcon Mumbai, where he represented QUB on the global stage. He sat down with <a class="guest" href="https://x.com/gallardo_mati" target="_blank" rel="noopener noreferrer">Mati Gallardo</a> and <a class="guest" href="https://x.com/rakshitaphilip" target="_blank" rel="noopener noreferrer">Rakshita Philip</a> to talk about BNB Chain, Web3 and on-chain art.</p>
         <a href="https://www.youtube.com/watch?v=_I6MP-RDnwc" target="_blank" rel="noopener noreferrer" aria-label="Watch Beyond Blockchain on YouTube (opens in a new tab)">
           <svg width="23" height="17" viewBox="0 0 24 17" fill="none" aria-hidden="true"><rect width="24" height="17" rx="5" fill="#d71b14"/><path d="m10 5 6 3.5-6 3.5Z" fill="white"/></svg>Watch on YouTube
@@ -911,6 +933,47 @@ article .session-open svg{flex:none}
           <span class="episode-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.94c0-1.07 1.16-1.74 2.08-1.2l12 7.04a1.4 1.4 0 0 1 0 2.44l-12 7.04A1.39 1.39 0 0 1 7 19.06Z"/></svg>8:35</span>
         </button>
       </div>
+    </section>
+    <div class="session-bottom"><button type="button" class="session-return"><span aria-hidden="true">←</span> Back to Queenstack</button><img src="assets/bars.svg" alt=""></div>
+  </div>
+  <div class="session-paper dispatch mumbai-paper" hidden tabindex="0" role="region" aria-label="Devcon 8 Mumbai podcast">
+    <header class="dispatch-head">
+      <div class="session-small"><img src="assets/queenstack-mark.svg" alt="">Queenstack Community</div>
+      <div class="dispatch-wrap">
+        <div class="session-heading">
+          <div class="dispatch-type">Beyond campus · <time datetime="2026-11-03">3</time>–<time datetime="2026-11-06">6 November 2026</time></div>
+          <h2 id="mumbai-title">Devcon 8<br>Mumbai</h2>
+          <p>Jio World Centre, Mumbai</p>
+        </div>
+        <div class="dispatch-print"><img src="assets/mumbai.svg" width="800" height="480" alt=""></div>
+      </div>
+    </header>
+    <!-- The same episode is available from Road to Devcon. -->
+    <div class="session-bottom"><button type="button" class="session-return"><span aria-hidden="true">←</span> Back to Queenstack</button><img src="assets/bars.svg" alt=""></div>
+  </div>
+  <div class="session-paper dispatch cloud-paper" hidden tabindex="0" role="region" aria-label="Cloud Native Day Gandhinagar recap">
+    <header class="dispatch-head">
+      <div class="session-small"><img src="assets/queenstack-mark.svg" alt="">Queenstack Community</div>
+      <div class="dispatch-wrap">
+        <div class="session-heading">
+          <div class="dispatch-type">CNCG Gandhinagar · <time datetime="2026-09-05">5 September 2026</time></div>
+          <h2 id="cloud-title">Cloud Native Day<br>Gandhinagar</h2>
+          <p>Queen’s University Belfast, GIFT City</p>
+        </div>
+        <div class="dispatch-print"><img src="assets/cloud.svg" width="800" height="480" alt=""></div>
+      </div>
+    </header>
+    <section class="session-program" aria-labelledby="cloud-detail">
+      <div class="session-question">
+        <h3 id="cloud-detail">Inside the talks</h3>
+        <p>Hosted by Neel Shah and Viral Parmar</p>
+        <a href="https://luma.com/jxmuwgo1" target="_blank" rel="noopener noreferrer">View event on Luma</a>
+      </div>
+      <dl class="cloud-agenda">
+        <div><dt>Ashish Patel</dt><dd>Tracing the decisions an AI agent makes in production</dd></div>
+        <div><dt>Naman Vyas</dt><dd>Choosing what to measure as you explore a system</dd></div>
+        <div><dt>Neel Shah</dt><dd>Using AI to find and fix everyday operational issues</dd></div>
+      </dl>
     </section>
     <div class="session-bottom"><button type="button" class="session-return"><span aria-hidden="true">←</span> Back to Queenstack</button><img src="assets/bars.svg" alt=""></div>
   </div>
@@ -1017,7 +1080,12 @@ const stage=$('#stage'), root=document.documentElement, track=$('main');
 const lid=$('#lid'),strap=$('#strap'),deck=$('#deck'),ring=$('.link'),cover=$('#cover');
 const header=$('#opening'),title=$('.title-art'),campus=$('#opening p'),scrollCue=$('.scroll');
 const front=$('.relief'),white=$('.backing'),note=$('.note'),meta=$('#metadata'),end=$('footer'),wash=$('#wash');
-const stories=[...document.querySelectorAll('article')], passes=[];
+// Order by event date, not post date. The first <time> is the start of a multi-day event.
+const archive=$('#work'), passes=[];
+const stories=[...archive.querySelectorAll('article')];
+const starts=story=>story.querySelector('.where time').dateTime;
+stories.sort((a,b)=>starts(b).localeCompare(starts(a)));
+archive.append(...stories);
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 const narrow=matchMedia('(max-aspect-ratio:11/10),(max-width:760px)');
 const {sin,cos,PI,min,max,abs}=Math;
@@ -1051,10 +1119,10 @@ const fallbackTitle=document.createElement('h2');
 fallbackTitle.className='statics';
 fallbackTitle.textContent='Chapter 2026';
 $('.stories').prepend(fallbackTitle);
+const shortDate=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'});
 stories.forEach((article,i)=>{
   const {poster,type,colour}=article.dataset;
   const [start,endDate]=article.querySelectorAll('.where time');
-  const shortDate=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'});
   const stamp=(endDate ? start.dateTime.slice(-2)+'–' : '')+shortDate.format(new Date((endDate||start).dateTime)).toUpperCase();
   const place=article.querySelector('.where span').textContent;
   const pass=document.createElement('div');
@@ -1115,7 +1183,7 @@ let W,H,S,headlineWidth,headlineY,portrait,active=false,hRef,wideCard,cardW,card
 let p=0,queued=0,prev=0,refreshNeeded=true,pointerX=0,pointerY=0,aimX=0,aimY=0,first=true;
 // Animate the selected artwork into the session, keeping the archive in place.
 const session=$('#gemini-session'),portal=$('.portal');
-const panels={gemini:$('.session-paper'),devcon:$('.road-paper'),devfest:$('.devfest-paper'),bedrock:$('.bedrock-paper'),antigravity:$('.antigravity-paper'),goa:$('.goa-paper')};
+const panels=Object.fromEntries(stories.map(({id})=>[id,document.getElementById(id+'-title').closest('.session-paper')]));
 let currentKey='gemini';
 let sessionHash='#gemini-session',paper=panels.gemini;
 let originArt,opener,closing=false,sessionEffects=[],fromArchive=false,archiveY=0,archiveTravel=0;
@@ -1195,6 +1263,28 @@ function animateSession(back){
       const sign=i?1:-1;
       run(part,[{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY('+sign*h*.12+'px) scale(1.75)',opacity:1,offset:.56},{transform:'translateY('+sign*h+'px) scale(5)',opacity:0}],450,962);
     });
+  }else if(currentKey==='mumbai'){
+    // Two curtains open into the episode. The same sequence reverses on close.
+    const top=add('portal-screen',{background:'#f19a65',bottom:'50%'});
+    const bottom=add('portal-screen',{background:'#4a2447',top:'50%'});
+    for(const [i,curtain] of [top,bottom].entries()){
+      const sign=i?1:-1;
+      run(curtain,[{transform:tr(0,sign*h*.54)},{transform:tr(0,0),offset:.36},{transform:tr(0,0),offset:.49},{transform:tr(0,sign*h*.54)}],0,830);
+    }
+    fade(paper,315,388);
+    run(paper.querySelector('.dispatch-print'),moves('translateY(16%) rotate(-4deg) scale(.92)','translateY(0) rotate(4deg) scale(1)'),360,955,out);
+  }else if(currentKey==='cloud'){
+    // A bank of soft, overlapping circles rises like the poster's cloud.
+    const sky=sheet('#1464c6');
+    iris(sky,['circle(0px at '+x+'px '+y+'px)','circle('+diag+'px at '+x+'px '+y+'px)'],0,473);
+    fade(paper,315,451);
+    run(sky,[{opacity:1},{opacity:0}],405,661);
+    const size=Math.max(w*.36,h*.52);
+    for(let i=0;i<6;i++){
+      const delay=55+Math.abs(i-2.5)*51;
+      const puff=add('float-trail',{background:i%2?'#dbf7ff':'#f3fbff',left:(w*i/5-size/2)+'px',width:size+'px',height:size+'px',top:h+'px'});
+      run(puff,[{transform:tr(0,0)},{transform:tr(0,-h*.55-size*.43),offset:.52},{transform:tr(0,-h-size)}],delay,delay+728);
+    }
   }else if(currentKey==='devfest'){
     fade(paper,320,466);
     palette.forEach((color,i)=>{
@@ -1264,7 +1354,7 @@ function clearExit(){
   session.inert=false;
   closing=false;
 }
-const episode=$('.episode'), episodeCover=$('.episode-cover');
+const episode=$('.episode'), episodeCover=$('.episode-cover'), podcast=episode.closest('.mumbai');
 episodeCover.addEventListener('click',()=>{
   const frame=document.createElement('iframe');
   frame.title='Beyond Blockchain: BNB Chain, Web3 & On-Chain Art | Podcast';
@@ -1296,6 +1386,10 @@ function enterSession(trigger,remember=true){
   currentKey=key;
   sessionHash=remember?'#'+key+'-session':location.hash;
   paper=panels[key];
+  // A single player preserves the original #devcon-podcast bookmark and speaker links.
+  if((key==='mumbai'||key==='devcon')&&podcast.parentElement!==paper){
+    paper.insertBefore(podcast,paper.querySelector('.session-bottom'));
+  }
   for(const panel of Object.values(panels))panel.hidden=panel!==paper;
   session.setAttribute('aria-labelledby',key+'-title');
   const sticker=trigger.closest('.decal');
@@ -1628,17 +1722,22 @@ function drawArchive(t,lead){
     const startX=i?cardX+W*(portrait?.94:.095)*(1-progress):midX;
     const startY=i?cardY+(H*.58+cardH*.56)*(1-progress):midY;
     const throwAngle=i?(i%2?15:-12)*(1-progress):midR;
-    const passW=(i?cardW:midW)*(1-behind*.028);
-    const dx=passW*.048*behind,dy=passW*(portrait?.022:.042)*behind;
-    // Keep the two outer passes inside the stage, including their rotated corners.
-    const fanGap=portrait?.45:.867;
-    const fanW=min(W*.97/(last*fanGap+1.5),H*(portrait?.209:.26));
-    const offset=i-last/2,fanTurn=offset*9;
+    // Limit the footprint of the stack as the archive grows.
+    const depth=min(behind,5);
+    const passW=(i?cardW:midW)*(1-depth*.028);
+    const dx=passW*.048*depth,dy=passW*(portrait?.022:.042)*depth;
+    // Two smaller fans keep every date visible on a phone, newest first in each row.
+    const rows=portrait&&stories.length>6?2:1, columns=Math.ceil(stories.length/rows);
+    const row=Math.floor(i/columns), across=min(columns,stories.length-row*columns);
+    const offset=i%columns-(across-1)/2, unit=offset/max(1,(across-1)/2);
+    const fanGap=portrait?.82:.867, fanTurn=unit*(portrait?10:22);
+    const fanW=min(W*.96/((columns-1)*fanGap+(portrait?1.24:1.5)),H*(rows>1?.137:portrait?.209:.247));
     const fanX=W*.5+offset*fanW*fanGap;
-    const fanY=H*(portrait?.498:.50)+(.055*offset*offset-.11)*fanW;
-    const fan=ease(spread,i*.06,1-(last-i)*.045);
+    const fanY=H*(portrait?.492:.50)+((row-(rows-1)/2)*1.79+(portrait?.085:.31)*(unit*unit-.42))*fanW;
+    const rank=i/max(1,last);
+    const fan=ease(spread,rank*.30,1-(1-rank)*.225);
     const tx=mix(startX-dx,fanX,fan),ty=mix(startY-dy,fanY,fan)-pulse(fan)*fanW*.22;
-    const angle=mix(throwAngle-(portrait?4.2:5.8)*behind,fanTurn,fan);
+    const angle=mix(throwAngle-(portrait?4.2:5.8)*depth,fanTurn,fan);
     const shine=110-120*progress+107*fan;
     const part=offset<0?-1:1,away=ease(leave,i===0||i===last?0:.12,1);
     positionPass(pass,tx+part*away*(W*.5+fanW),ty+away*fanW*.38,mix(passW,fanW,fan),angle+part*away*27,i?0:180*(1-flip),shine,pulse(progress)*(i?-23:8));

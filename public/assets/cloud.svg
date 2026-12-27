@@ -1,0 +1,41 @@
+<svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" width="800" height="480">
+<title>Cloud Native Day Gandhinagar</title>
+<defs>
+  <linearGradient id="sky" x1=".2" x2=".84" y2="1">
+   <stop stop-color="#062d77"/><stop offset=".66" stop-color="#1367cc"/><stop offset="1" stop-color="#0bb5ce"/>
+  </linearGradient>
+  <linearGradient id="cloud" x2=".18" y2="1">
+   <stop stop-color="#fff"/><stop offset=".58" stop-color="#ecfdff"/><stop offset="1" stop-color="#b2e7fc"/>
+  </linearGradient>
+  <pattern id="grid" width="68" height="38" patternUnits="userSpaceOnUse">
+    <path d="M0 19 34 0l34 19-34 19Z" stroke="#b8f4ff" fill="none" stroke-width="1"/>
+  </pattern>
+  <path id="puff" d="M0 0c-94 0-104-134-13-147 16-124 183-134 216-18 135-23 149 165 29 165Z"/>
+  <g id="node">
+   <path d="M0 0l42 23v49L0 96l-42-24V23Z" fill="#1944af"/>
+   <path d="M0 0 42 23 0 47l-42-24Z" fill="#befffa"/>
+   <path d="M0 47l42-24v49L0 96Z" fill="#3ee1dd"/>
+  </g>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v480H0Z"/>
+<path d="M370 150h430v330H0v-68Z" fill="url(#grid)" opacity=".23"/>
+<g fill="none" stroke="#5de5ee" stroke-width="3">
+  <path d="M441 475l85-48v-95l70-41 75 42v95l96 52M600 260v185M670 332l83-49V163"/>
+  <path d="M399 381l67 38 62-37m131 5 75-43 65 33"/>
+</g>
+<g transform="translate(481 289) scale(.9)">
+  <use href="#puff" y="23" fill="#052c92" opacity=".5"/>
+  <use href="#puff" y="12" fill="#7ec7fc"/>
+  <use href="#puff" fill="url(#cloud)"/>
+</g>
+<use href="#node" transform="translate(527 316) scale(.82)"/>
+<use href="#node" transform="translate(671 316) scale(.82)"/>
+<use href="#node" transform="translate(599 351) scale(1.11)"/>
+<g fill="#ffdb79"><circle cx="464" cy="418" r="7"/><circle cx="733" cy="344" r="6"/><circle cx="753" cy="164" r="6"/></g>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="bold">
+  <text x="49" y="134" font-size="25" fill="#84fff1" letter-spacing="4">GANDHINAGAR</text>
+  <text x="44" y="225" font-size="97" letter-spacing="-5.7" fill="white">Cloud</text>
+  <text x="44" y="317" font-size="95" letter-spacing="-5.7" fill="white">Native</text>
+  <text x="44" y="409" font-size="98" letter-spacing="-6" fill="#84fff1">Day</text>
+</g>
+</svg>
