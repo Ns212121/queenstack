@@ -16,7 +16,8 @@ Open [the home page](http://127.0.0.1:8000/), [the Devcon podcast](http://127.0.
 
 ## Editing and release
 
-- Edit [public/index.html](public/index.html) for the page, event copy, styling and interactions. Images and fonts live in [public/assets](public/assets/).
+- Edit [public/index.html](public/index.html) for event copy and structure, [public/site.css](public/site.css) for styling, and [public/site.js](public/site.js) for motion and interactions. Images and fonts live in [public/assets](public/assets/).
+- Firebase revalidates the HTML, JavaScript and CSS on navigation. Give replacement artwork a new filename if the change needs to appear immediately. The hosting policy allows local scripts and styles and the YouTube privacy-enhanced player.
 - Check that cards open again after closing, verify the photo galleries, and try the ticket on a narrow screen.
 - [firebase.json](firebase.json) serves only `public/`. The hosting target `queenstack` maps to the site `queenstack` in the Firebase project `queenstack-7f6fb`.
 - This repository includes no deployment automation. An authorised maintainer can publish a reviewed version with `firebase deploy --only hosting:queenstack --project queenstack-7f6fb`.
