@@ -69,14 +69,13 @@ function preparePosters(){
   postersReady=true;
 }
 function prepareStrap(){
-  const source=strap.querySelector('source'), image=strap.querySelector('img');
-  source.srcset=source.dataset.srcset;
+  const image=strap.querySelector('img');
   image.src=image.dataset.src;
   strapReady=true;
 }
 const mobileArt=document.createElement('div');
 mobileArt.className='statics';
-mobileArt.innerHTML='<img width="2912" height="1600" loading="lazy" decoding="async" src="assets/campus-laptop.webp" alt="A laptop covered in stickers from our community events.">';
+mobileArt.innerHTML='<img width="2912" height="1600" loading="lazy" decoding="async" src="assets/campus-laptop.webp?v=original" alt="A laptop covered in stickers from our community events.">';
 note.before(mobileArt);
 const fallbackTitle=document.createElement('h2');
 fallbackTitle.className='statics';
@@ -412,6 +411,7 @@ function restoreArchivePosition(){
 }
 async function exitSession(){
   if(!session.open||closing)return;
+  if(viewer.open)viewer.close();
   const id=++transitionId;
   closing=true;
   // Release modal input immediately. Render only a non-interactive exit animation.
@@ -446,7 +446,6 @@ $('.session-close').addEventListener('click',returnToArchive);
 document.querySelectorAll('.session-return').forEach(btn=>btn.addEventListener('click',returnToArchive));
 session.addEventListener('cancel',e=>{e.preventDefault();returnToArchive()});
 const photoGalleries=new Map();
-const phoneMedia=matchMedia('(max-width:760px)');
 const saveData=navigator.connection?.saveData===true;
 function mountGallery(gallery){
   // Loop only the edges. These clones share decoded images with the main gallery.
@@ -462,6 +461,13 @@ function mountGallery(gallery){
   reel.append(...shots.slice(0,3).map(edgeCopy));
   const strip=Array.from(reel.children);
   const pictures=strip.map(shot=>shot.querySelector('img'));
+  const enlarge=document.createElement('button');
+  enlarge.type='button';
+  enlarge.className='photo-expand';
+  enlarge.setAttribute('aria-haspopup','dialog');
+  enlarge.setAttribute('aria-controls','photo-view');
+  enlarge.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>';
+  enlarge.addEventListener('click',()=>showPhoto(pictures[focusIndex]));
   let photoIndex=0,focusIndex=-1,frameRequest=0,settleTimer,destination=null;
   let warm=false,observer,halfWidth=0;
   const centers=new Map();
@@ -479,10 +485,7 @@ function mountGallery(gallery){
       if(!source)continue;
       image.loading='eager';
       image.fetchPriority=i===index?'auto':'low';
-      if(phoneMedia.matches||saveData){
-        image.addEventListener('error',()=>{image.src=source},{once:true});
-        image.src=source.replace('assets/','assets/mobile/');
-      }else image.src=source;
+      image.src=source;
       image.removeAttribute('data-src');
     }
   }
@@ -513,6 +516,8 @@ function mountGallery(gallery){
       strip[i].classList.toggle('past',i<next);
     }
     node.classList.add('current');
+    enlarge.setAttribute('aria-label','Enlarge photo, '+pictures[next].alt);
+    node.append(enlarge);
     if(focusIndex<0||photoIndex!==index){
       caption.textContent=pictures[next].alt;
       counter.textContent=String(index+1).padStart(2,'0');
@@ -572,6 +577,10 @@ function mountGallery(gallery){
   }
   gallery.querySelectorAll('nav button').forEach((button,i)=>button.onclick=()=>advance(i?1:-1));
   reel.addEventListener('keydown',event=>{
+    if(event.key==='Enter'&&event.target===reel&&focusIndex>=0){
+      event.preventDefault();
+      showPhoto(pictures[focusIndex]);
+    }
     if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
       event.preventDefault();
       advance(event.key==='ArrowLeft'?-1:1);
@@ -1082,3 +1091,50 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('hashchange', goToLandmark);
 // The archive is ready at script execution. Slow image transfers must not delay links.
 if(location.hash)requestAnimationFrame(goToLandmark);
+
+// Open the whole frame, unfiltered. Keep the existing photo on screen until
+// the larger file has decoded, and release it when the viewer closes.
+const viewer=$('#photo-view'),zoomButton=viewer.querySelector('.photo-zoom');
+const photoScroll=viewer.querySelector('.photo-scroll'),enlarged=zoomButton.querySelector('img');
+let photoRequest=0;
+function setPhotoScale(zoomed){
+  zoomButton.setAttribute('aria-pressed',String(zoomed));
+  zoomButton.setAttribute('aria-label',zoomed?'Fit photo to screen':'Zoom in');
+}
+async function showPhoto(image){
+  if(!image||viewer.open)return;
+  const id=++photoRequest;
+  setPhotoScale(false);
+  enlarged.alt=image.alt;
+  enlarged.src=image.currentSrc||image.src||image.dataset.src;
+  viewer.querySelector('.photo-label').textContent=image.alt;
+  viewer.showModal();
+  photoScroll.scrollTo(0,0);
+  if(!image.dataset.full||image.currentSrc===new URL(image.dataset.full,document.baseURI).href)return;
+  const master=new Image();
+  master.src=image.dataset.full;
+  try{await master.decode()}catch{return}
+  if(id!==photoRequest||!viewer.open)return;
+  const x=(photoScroll.scrollLeft+photoScroll.clientWidth/2)/photoScroll.scrollWidth;
+  const y=(photoScroll.scrollTop+photoScroll.clientHeight/2)/photoScroll.scrollHeight;
+  enlarged.src=master.src;
+  if(zoomButton.getAttribute('aria-pressed')==='true')requestAnimationFrame(()=>{
+    if(id===photoRequest&&viewer.open)photoScroll.scrollTo(photoScroll.scrollWidth*x-photoScroll.clientWidth/2,photoScroll.scrollHeight*y-photoScroll.clientHeight/2);
+  });
+}
+zoomButton.addEventListener('click',event=>{
+  const rect=enlarged.getBoundingClientRect();
+  const x=event.detail?(event.clientX-rect.left)/rect.width:.5;
+  const y=event.detail?(event.clientY-rect.top)/rect.height:.5;
+  const zooming=zoomButton.getAttribute('aria-pressed')!=='true';
+  setPhotoScale(zooming);
+  photoScroll.scrollTo(zooming?photoScroll.scrollWidth*x-photoScroll.clientWidth/2:0,
+    zooming?photoScroll.scrollHeight*y-photoScroll.clientHeight/2:0);
+});
+viewer.querySelector('.session-close').addEventListener('click',()=>viewer.close());
+photoScroll.addEventListener('click',event=>{if(event.target===photoScroll)viewer.close()});
+viewer.addEventListener('close',()=>{
+  if(viewer.open)return;
+  photoRequest++;
+  enlarged.removeAttribute('src');
+});

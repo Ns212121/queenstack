@@ -38,12 +38,12 @@
     <div class="daylight" aria-hidden="true"></div>
     <div id="wash" aria-hidden="true"></div>
     <header id="opening">
-      <h1><span class="title-art"><picture><source media="(max-width: 800px), (max-width: 1800px) and (max-resolution: 1.1dppx)" srcset="assets/queenstack-3d-type-sm.webp"><img src="assets/queenstack-3d-type.webp" width="3075" height="510" alt="Queenstack Community" fetchpriority="high"></picture></span></h1>
+      <h1><span class="title-art"><img src="assets/queenstack-3d-type.webp?v=original" width="3075" height="510" alt="Queenstack Community" fetchpriority="high"></span></h1>
       <p>A student-led initiative at <strong>Queen’s University Belfast, GIFT City</strong></p>
     </header>
     <button class="scroll" type="button" aria-controls="work"><span>Explore events</span><i aria-hidden="true"></i></button>
     <div id="lid" class="rig" aria-hidden="true">
-      <picture><source media="(max-width: 900px), (max-width: 1600px) and (max-resolution: 1.1dppx)" srcset="assets/aluminium-sm.webp"><img src="assets/aluminium.webp" loading="lazy" width="2400" height="1800" alt="" decoding="async"></picture>
+      <img src="assets/aluminium.webp?v=original" loading="lazy" width="2400" height="1800" alt="" decoding="async">
     </div>
     <div id="stickers" role="group" aria-label="Official websites">
       <div class="decal central" data-name="queenstack"><div class="drift"><div class="lift"><img class="backing" src="assets/queenstack-sticker.svg" alt=""><span class="relief"><img src="assets/queenstack-3d-left.webp" alt=""><img src="assets/queenstack-3d-right.webp" alt=""></span></div></div></div>
@@ -52,10 +52,10 @@
       <div class="decal gdg" data-name="gdg"><div class="drift"><a class="lift" href="https://gdg.community.dev/" target="_blank" rel="noopener noreferrer" aria-label="Google Developer Groups (opens in a new tab)"><img src="assets/gdg-sticker.svg" alt=""></a></div></div>
       <div class="decal aws" data-name="aws"><div class="drift"><a class="lift" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer" aria-label="Amazon Web Services (opens in a new tab)"><img src="assets/aws-sticker.svg" alt=""></a></div></div>
       <div class="decal deepmind" data-name="deepmind"><div class="drift"><a class="lift" href="https://deepmind.google/" target="_blank" rel="noopener noreferrer" aria-label="Google DeepMind (opens in a new tab)"><img src="assets/google-deepmind.svg" alt=""></a></div></div>
-      <div class="decal devcon" data-name="devcon"><div class="drift"><a class="lift" href="https://devcon.org/" target="_blank" rel="noopener noreferrer" aria-label="Devcon (opens in a new tab)"><img src="assets/devcon-diamond.svg" alt=""></a></div></div>
+      <div class="decal devcon" data-name="devcon"><div class="drift"><a class="lift" href="https://devcon.org/" target="_blank" rel="noopener noreferrer" aria-label="Devcon (opens in a new tab)"><img src="assets/devcon-diamond.svg?v=original" alt=""></a></div></div>
     </div>
     <p class="note">We bring students and developers from Ahmedabad and Gandhinagar together for hands-on workshops and meetups.</p>
-    <div id="strap" class="rig" aria-hidden="true"><picture><source media="(max-width: 900px), (max-width: 1600px) and (max-resolution: 1.1dppx)" data-srcset="assets/lanyard-sm.webp"><img data-src="assets/lanyard.webp" fetchpriority="low" decoding="async" width="2800" height="2100" alt=""></picture></div>
+    <div id="strap" class="rig" aria-hidden="true"><img data-src="assets/lanyard.webp?v=original" fetchpriority="low" decoding="async" width="2800" height="2100" alt=""></div>
     <div id="deck">
       <div id="cover" class="pass">
         <div class="plastic">
@@ -256,7 +256,7 @@
     <header class="session-sky">
       <div class="session-small"><img src="assets/queenstack-mark.svg" alt="">Queenstack Community</div>
       <div class="session-heading">
-        <img class="road-brand" src="assets/devcon-diamond.svg" alt="Devcon">
+        <img class="road-brand" src="assets/devcon-diamond.svg?v=original" alt="Devcon">
         <h2 id="devcon-title">Road to Devcon</h2>
         <div class="session-place"><time datetime="2026-10-19">19 October 2026</time><i></i>QUB GIFT City</div>
       </div>
@@ -315,7 +315,7 @@
       </div>
       <div class="episode">
         <button class="episode-cover" type="button" aria-label="Play Beyond Blockchain: BNB Chain, Web3 &amp; On-Chain Art on this page">
-          <img class="episode-image" width="1280" height="720" loading="lazy" decoding="async" data-src="assets/devcon-podcast.webp" alt="">
+          <img class="episode-image" width="1280" height="720" loading="lazy" decoding="async" data-src="assets/devcon-podcast.png" alt="">
           <span class="episode-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.94c0-1.07 1.16-1.74 2.08-1.2l12 7.04a1.4 1.4 0 0 1 0 2.44l-12 7.04A1.39 1.39 0 0 1 7 19.06Z"/></svg>8:35</span>
         </button>
       </div>
@@ -457,6 +457,18 @@
     <div class="session-bottom"><button type="button" class="session-return"><span aria-hidden="true">←</span> Back to Queenstack</button><img src="assets/bars.svg" alt=""></div>
   </div>
   <div class="portal" aria-hidden="true"></div>
+</dialog>
+<dialog id="photo-view" aria-label="Enlarged event photo">
+  <button class="session-close" type="button" aria-label="Close photo" autofocus>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+  </button>
+  <div class="photo-scroll">
+    <button type="button" class="photo-zoom" aria-label="Zoom in" aria-pressed="false">
+      <img decoding="async" alt="">
+      <span class="imprint" aria-hidden="true">Queenstack</span>
+    </button>
+  </div>
+  <p class="photo-label" aria-live="polite"></p>
 </dialog>
 
 </body>

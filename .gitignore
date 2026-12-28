@@ -9,3 +9,6 @@ Thumbs.db
 node_modules/
 .firebase/
 firebase-debug*.log
+
+# Camera-size event images belong only in the private preview.
+/public/assets/full/
