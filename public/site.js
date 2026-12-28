@@ -180,14 +180,10 @@ function stopEffects(){
 }
 // Every scene uses the same reversible clock. No timers or delayed DOM changes
 // survive a close, a quick second click or a browser history traversal.
+// Scroll pacing only affects the archive. Keep the event transitions independent.
 function animateSession(back){
   stopEffects();
   if(still.matches||!session.animate)return Promise.resolve();
-  if(lightMotion){
-    const fade=paper.animate([{opacity:0},{opacity:1}],{duration:back?105:155,direction:back?'reverse':'normal',fill:'both'});
-    sessionEffects.push(fade);
-    return fade.finished.catch(()=>{});
-  }
   const w=session.clientWidth,h=session.clientHeight, cx=w/2,cy=h/2;
   const box=originArt?.getBoundingClientRect();
   const atSource=box?.width>0&&box.bottom>0&&box.top<h&&box.right>0&&box.left<w;

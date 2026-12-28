@@ -457,7 +457,7 @@ html.reading-session{overflow:hidden;overscroll-behavior:none}
 .count b{color:var(--blue);font-size:1.18em}
 .recap nav button{display:grid;place-items:center;border:1px solid #c7c1b9;background:transparent;color:var(--blue);border-radius:50%;width:44px;height:44px;padding:0;cursor:pointer;flex:none;transition:background .22s,color .22s,border-color .22s}
 .recap nav svg{width:52%;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
-.recap button:hover,.recap button:focus-visible{color:white;background:var(--blue);border-color:var(--blue)}
+.recap nav button:is(:hover,:focus-visible){color:white;background:var(--blue);border-color:var(--blue)}
 .recap :focus-visible{outline:3px solid #1642bf;outline-offset:3px}
 .frames{display:flex;align-items:center;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:clamp(12px,2vw,30px);padding:clamp(1.5rem,2.6vw,2.9rem) 0;scrollbar-width:none;position:relative;overflow-anchor:none;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
 .frames::-webkit-scrollbar{display:none}
