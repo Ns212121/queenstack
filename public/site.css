@@ -119,6 +119,7 @@ small a{color:inherit;text-underline-offset:.16em}
 .running article{width:min(42vw,49rem);left:51%;top:52%;translate:0 -50%}
 #deck{width:100%;height:100%;pointer-events:none;z-index:6}
 .pass{width:var(--pw);aspect-ratio: .704;container-type:inline-size;transform-origin:center}
+.pass.ticket{width:var(--ticket-width)}
 .link{width:calc(.132 * var(--pw));transform-origin:50% 7.15%;z-index:10;filter:drop-shadow(1px 2px 1px #20040b77)}
 .plastic,.face{position:absolute;inset:0;border-radius:5.8cqw}
 .plastic{transform-origin:center}
@@ -468,13 +469,20 @@ html.reading-session{overflow:hidden;overscroll-behavior:none}
 .negative.past{--lean:-2.5deg}
 .negative.current .print{opacity:1;transform:none}
 .print img[data-src]{visibility:hidden}
-.print img{width:100%;height:100%;object-fit:cover;transform-origin:var(--focus,50% 50%);transform:scale(var(--zoom,1));filter:var(--tone,brightness(1.035) contrast(1.065) saturate(1.09))}
-.negative[data-photo="136"]{--zoom:1.065;--focus:82% 77%;--tone:brightness(1.045) contrast(1.095) saturate(1.12)}
-.negative[data-photo="16"]{--zoom:1.23;--focus:66% 91%}
-.negative[data-photo="7"]{--zoom:1.24;--focus:59% 92%}
-.negative:is([data-photo="14"],[data-photo="10"],[data-photo="8"]){--zoom:1.21;--focus:58% 82%;--tone:brightness(1.04) contrast(1.06) saturate(1.025)}
+/* Rasterize at the final crop size, with the original focal point and grading. */
+.print img{
+  position:absolute;max-width:none;object-fit:cover;
+  width:calc(100% * var(--zoom,1));height:calc(100% * var(--zoom,1));
+  left:calc((1 - var(--zoom,1)) * var(--focus-x,50%));
+  top:calc((1 - var(--zoom,1)) * var(--focus-y,50%));
+  filter:var(--tone,brightness(1.035) contrast(1.065) saturate(1.09))
+}
+.negative[data-photo="136"]{--zoom:1.065;--focus-x:82%;--focus-y:77%;--tone:brightness(1.045) contrast(1.095) saturate(1.12)}
+.negative[data-photo="16"]{--zoom:1.23;--focus-x:66%;--focus-y:91%}
+.negative[data-photo="7"]{--zoom:1.24;--focus-x:59%;--focus-y:92%}
+.negative:is([data-photo="14"],[data-photo="10"],[data-photo="8"]){--zoom:1.21;--focus-x:58%;--focus-y:82%;--tone:brightness(1.04) contrast(1.06) saturate(1.025)}
 .negative:is([data-photo="98"],[data-photo="126"]){--tone:brightness(1.115) contrast(1.09) saturate(1.08)}
-.negative[data-photo="60"]{--zoom:1.12;--focus:58% 80%}
+.negative[data-photo="60"]{--zoom:1.12;--focus-x:58%;--focus-y:80%}
 .print:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,12,33,.52),transparent 22%),linear-gradient(125deg,#1144ff09,#ffc8830a);pointer-events:none}
 .imprint{position:absolute;bottom:3.6%;left:3.5%;display:flex;align-items:center;gap:.34em;line-height:1;z-index:1;font:700 clamp(.69rem,2.48cqw,1.38rem)/1 var(--display);letter-spacing:-.055em;color:white;filter:drop-shadow(0 1px 3px #07112788);opacity:1;pointer-events:none}
 .imprint:before{content:"";width:1.65em;height:1.65em;background:url(assets/queenstack-mark.svg) center/contain no-repeat;filter:drop-shadow(0 0 .5px #fff8)}
@@ -563,7 +571,7 @@ html.reading-session{overflow:hidden;overscroll-behavior:none}
     linear-gradient(135deg,rgba(63,46,151,.065),transparent 50%,rgba(255,180,116,.045));
 }
 .road-paper .negative[data-photo="road-1"] .print{--tone:brightness(1.105) contrast(1.055) saturate(1.035)}
-.road-paper .negative[data-photo="road-36"] .print{--zoom:1.09;--focus:84% 80%}
+.road-paper .negative[data-photo="road-36"] .print{--zoom:1.09;--focus-x:84%;--focus-y:80%}
 .road-paper .negative:is([data-photo="road-29"],[data-photo="road-34"]) .print{
   --tone:brightness(1.035) contrast(1.07) saturate(.86);
 }

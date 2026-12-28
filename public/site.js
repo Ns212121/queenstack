@@ -68,10 +68,9 @@ function preparePosters(){
   }
   postersReady=true;
 }
-function prepareStrap(){
-  const image=strap.querySelector('img');
+function prepareRig(el){
+  const image=el.querySelector('img');
   image.src=image.dataset.src;
-  strapReady=true;
 }
 const mobileArt=document.createElement('div');
 mobileArt.className='statics';
@@ -476,15 +475,25 @@ function mountGallery(gallery){
     if(!warm||index<0)return;
     const center=centerOf(strip[index]);
     const reach=halfWidth*(saveData?1.02:1.35);
-    for(let i=0;i<strip.length;i++){
-      if(Math.abs(i-index)>1 && Math.abs(centerOf(strip[i])-center)>reach)continue;
-      const image=pictures[i],source=image.dataset.src;
-      if(!source)continue;
-      image.loading='eager';
-      image.fetchPriority=i===index?'auto':'low';
-      image.src=source;
-      image.removeAttribute('data-src');
+    // Request the selected full-quality image first, then work out from the centre.
+    loadPhoto(index,true);
+    for(const step of [-1,1]){
+      for(let i=index+step;i>=0&&i<strip.length;i+=step){
+        if(i!==index+step&&Math.abs(centerOf(strip[i])-center)>reach)break;
+        loadPhoto(i,false);
+      }
     }
+  }
+  function loadPhoto(index,selected){
+    const image=pictures[index],source=image.dataset.src;
+    if(!source){
+      if(selected&&!image.complete)image.fetchPriority='high';
+      return;
+    }
+    image.fetchPriority=selected?'high':'low';
+    image.loading='eager';
+    image.src=source;
+    image.removeAttribute('data-src');
   }
   function start(){
     if(warm)return;
@@ -563,7 +572,11 @@ function mountGallery(gallery){
     }
   },{passive:true});
   reel.addEventListener('scrollend',()=>{
-    if(destination&&Math.abs(centerOf(destination)-halfWidth-reel.scrollLeft)>2)return;
+    // The first and last loop copies can hit the scroll boundary before their centre.
+    if(destination){
+      const stop=max(0,min(reel.scrollWidth-reel.clientWidth,centerOf(destination)-halfWidth));
+      if(Math.abs(stop-reel.scrollLeft)>2)return;
+    }
     finishSwipe();
   });
   for(const event of ['pointerdown','wheel','touchstart'])reel.addEventListener(event,()=>{destination=null},{passive:true});
@@ -603,11 +616,6 @@ function measure(){
   if((portrait && (H-maxText<272 || W<335 || H<610))||(!portrait&&(maxText>.79*H || H<470))){
     active=false;keepsake.disabled=false;root.classList.remove('running');return
   }
-  // Only the animated layout needs the lid. Start decoding before the first scroll.
-  if(!lidReady){
-    lid.querySelector('img').loading='eager';
-    lidReady=true;
-  }
   // Use the stable stage as the ruler. Browser toolbar resizes should not
   // skip a scene, even at the end of a long mobile swipe.
   travel=max(1,H*sceneLength);
@@ -630,7 +638,8 @@ function measure(){
     cardX=.288*W;cardY=.522*H;storyY=.522*H;
   }
   fanLayout=layoutFan();
-  set(root,'--pw',wideCard+'px');
+  set(deck,'--pw',wideCard+'px');
+  set(deck,'--ticket-width',cardW+'px');
   for(const a of stories)a.style.top=storyY+'px';
   for(const [i,d] of decals.entries()){
     if(!i){
@@ -660,6 +669,10 @@ function attachDecals(){
   }
   visible(white,1);visible(front,0);
   grouped=true;
+}
+// Pointer parallax reuses the last scroll pose, including the in-flight rotations.
+function placeSticker(d){
+  move(d.el,tr(d.left+aimX*d.shiftX,d.top+aimY*d.shiftY)+d.pose);
 }
 function drawLaptop(t){
   const travelIn=ease(t,.026,1.05),out=1-travelIn;
@@ -710,18 +723,21 @@ function drawLaptop(t){
       const local=step(t,d.start,d.stop),land=smooth(local),alt=pulse(local),flat=ease(local,.52,1);
       const [dx,dy]=turn((d.u-originX)*scale,(d.v-originY)*scale,roll);
       const breath=i?min(7,H*.008)*idle:0;
-      const waveX=aimX*(i%2?1:-1)*breath;
-      const waveY=aimY*(i%3===0?-1:1)*breath;
+      d.shiftX=(i%2?1:-1)*breath;
+      d.shiftY=(i%3===0?-1:1)*breath;
       const expand=i?ease(t,.05,.93)*(1-land):0;
       const arcX=i?((x>W*.5?1:-1)*.097):.059;
       const arcY=i?((y>H*.58?1:-1)*.113):-.138;
-      const tx=mix(x,clipX+dx-(i?0:(centerX-W*.5)*out**.18),land)+alt*arcX*S+waveX+(x-W*.5)*expand*.073;
-      const ty=mix(y,clipY+dy,land)+alt*arcY*S+waveY+(y-H*.5)*expand*.071;
+      const tx=mix(x,clipX+dx-(i?0:(centerX-W*.5)*out**.18),land)+alt*arcX*S+(x-W*.5)*expand*.073;
+      const ty=mix(y,clipY+dy,land)+alt*arcY*S+(y-H*.5)*expand*.071;
       const factor=(mix(startSize,scale*d.w,land)*(1+alt*(i?.26:.44)))/d.basis;
       const tilt=mix(a,d.rotEnd+roll,land)+alt*(i%2?18:-24);
       const az=alt*(i%2?28:-29);
       const ratio=mix(1,d.depth,flat);
-      move(d.el,tr(tx-d.basis*.5,ty-d.basis/d.ratio*.5)+rot(tilt)+' perspective(940px) rotateX('+az+'deg) rotateY('+(alt*(i?16:41))+'deg) scale('+factor+') matrix(1,0,'+(flat*d.skew)+','+ratio+',0,0)');
+      d.left=tx-d.basis*.5;
+      d.top=ty-d.basis/d.ratio*.5;
+      d.pose=rot(tilt)+' perspective(940px) rotateX('+az+'deg) rotateY('+(alt*(i?16:41))+'deg) scale('+factor+') matrix(1,0,'+(flat*d.skew)+','+ratio+',0,0)';
+      placeSticker(d);
       const landed=flat>.6, z=alt>.001?4:i?2:3;
       if(d.landed!==landed){
         d.el.classList.toggle('landed',landed);
@@ -745,7 +761,13 @@ function drawLaptop(t){
   return [hookX+mid[0],hookY+mid[1]+lift*H*.59,rotCard,size];
 }
 function positionPass(pass,x,y,w,r,flip,glint=100,lean=0){
-  move(pass,tr(x-wideCard/2,y-wideCard/1.408)+rot(r)+' scale('+w/wideCard+')');
+  // Regular passes are laid out at their reading size. Only scale while moving.
+  const basis=pass===cover||pass===reverse?wideCard:cardW;
+  const left=x-basis/2,top=y-basis/1.408;
+  if(abs(w-basis)<.001&&abs(r)<.001){
+    const pixels=window.devicePixelRatio||1;
+    move(pass,tr(Math.round(left*pixels)/pixels,Math.round(top*pixels)/pixels));
+  }else move(pass,tr(left,top)+rot(r)+' scale('+w/basis+')');
   // Keep the badge flip, but avoid projecting every incoming ticket into 3D on phones.
   if((compactFx.matches||lightMotion) && pass!==cover)lean=0;
   move(pass.firstElementChild,flip||abs(lean)>.001?
@@ -929,7 +951,15 @@ function draw(clock){
   }
   const ratio=clamp(scrollY/travel);
   const target=timeFor(ratio*sceneLength);
-  if(!strapReady&&target>0&&target<5.1)prepareStrap();
+  // A bookmark into an event can skip both large rig images. Load them on the way back.
+  if(!lidReady&&target<5.23&&(!first||!location.hash||location.hash==='#home')){
+    prepareRig(lid);
+    lidReady=true;
+  }
+  if(!strapReady&&target>0&&target<5.1){
+    prepareRig(strap);
+    strapReady=true;
+  }
   if(!postersReady&&target>2.25)preparePosters();
   const dt=prev?max(1,min(64,clock-prev)):16;
   const old=p, delta=target-p;
@@ -944,6 +974,12 @@ function draw(clock){
     aimX=approach(aimX,pointerX);
     aimY=approach(aimY,pointerY);
     tracking=aimX!==pointerX||aimY!==pointerY;
+  }
+  if(!remeasure&&!first&&p===old&&p===target&&p<.72&&lastScene===0){
+    for(const d of decals)if(d.shiftX||d.shiftY)placeSticker(d);
+    prev=0;
+    if(tracking){prev=clock;schedule()}
+    return;
   }
   if(remeasure||p<5.22||old<5.22)lead=drawLaptop(p);
   if(remeasure||(p<.19)!==(old<.19))scrollCue.classList.toggle('rest',p>=.19);
