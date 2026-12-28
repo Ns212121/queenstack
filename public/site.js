@@ -90,6 +90,7 @@ stories.forEach((article,i)=>{
   const pass=document.createElement('div');
   pass.setAttribute('aria-hidden','true');
   pass.className='pass ticket';
+  pass.toggleAttribute('data-off-campus',article.hasAttribute('data-off-campus'));
   pass.innerHTML='<div class="plastic"><div class="face">'+
     '<div class="slot"></div><div class="brand"><img src="assets/queenstack-mark.svg" alt="">Queenstack Community</div>'+
     '<span class="kind">'+type+'</span><div class="poster"></div>'+

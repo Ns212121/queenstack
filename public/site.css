@@ -146,6 +146,7 @@ small a{color:inherit;text-underline-offset:.16em}
 .barcode{position:absolute;bottom:5.8%;height:5.2%;left:8%;width:84%;background:url(assets/bars.svg) 0 0/100% 100%}
 .poster{position:absolute;left:5.5%;top:21.6%;width:89%;aspect-ratio:5/3;overflow:hidden;border-radius:2.3cqw}
 .poster img{width:100%;height:100%;object-fit:cover}
+[data-off-campus] .poster{left:0;top:19%;width:100%;border-radius:0}
 .date{position:absolute;top:61.4%;left:6.6%;font:700 15.6cqw/.99 var(--display);letter-spacing:-.08em;text-transform:uppercase}
 .ticket-brand{position:absolute;right:7.5%;width:10.6%;top:64%}
 .line{position:absolute;top:77%;left:0;width:100%;height:0;border-top:.44cqw dashed #c5b9ac}
@@ -190,7 +191,6 @@ html:not(.running) .statics{display:block;max-width:46rem;margin:auto;position:r
 html:not(.running) div.statics{aspect-ratio:2912/1600}
 html:not(.running) h2.statics{font-size:clamp(2rem,7.4vw,4rem);text-align:center;line-height:1.12}
 html:not(.running) .where{flex-wrap:wrap;row-gap:.25rem}
-html:not(.running) #goa .poster-button,html:not(.running) #mumbai .poster-button{aspect-ratio:5/3}
 .statics img{position:absolute;inset:0;width:100%}
 .running .statics{display:none}
 html:not(.running) #opening,html:not(.running) footer,html:not(.running) article,html:not(.running) .note,html:not(.running) #opening p,html:not(.running) .title-art{transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
@@ -321,7 +321,8 @@ html:not(.running) .end-brand{opacity:1!important;visibility:visible!important;t
 .session-open{color:#132f91;display:inline-flex;align-items:center;gap:.46em;min-height:44px;font-size:clamp(1rem,1.22vw,1.4rem);font-weight:700;letter-spacing:-.025em;margin-top:1em}
 .session-open svg{width:1em;height:1em}
 .running .poster-button{display:none}
-html:not(.running) .poster-button{display:block;width:100%;border-radius:1em;overflow:hidden;margin-bottom:1.3em}
+html:not(.running) .poster-button{display:block;width:89%;border-radius:1em;overflow:hidden;margin:0 auto 1.3em}
+html:not(.running) [data-off-campus] .poster-button{width:100%;aspect-ratio:5/3;border-radius:0}
 html:not(.running) .poster-button img{width:100%;aspect-ratio:auto}
 .session-hit:focus-visible,.session-open:focus-visible,.poster-button:focus-visible,#gemini-session :is(button,summary,a):focus-visible{outline:3px solid #467bff;outline-offset:4px}
 @media(max-width:760px),(max-aspect-ratio:11/10),(max-height:620px){.session-open{margin-top:.35em}}
@@ -627,9 +628,10 @@ article .session-open svg{flex:none}
  .dispatch-story{margin-top:1.5rem}
 }
 /* Both multi-day tickets use a compact date. */
-.goa-pass .date,.mumbai-pass .date{font-size:12.9cqw;top:62.5%;letter-spacing:-.07em}
+[data-off-campus] .date{top:62.5%}
+.goa-pass .date,.mumbai-pass .date{font-size:12.9cqw;letter-spacing:-.07em}
 /* A cream Devcon pass with one red ink shared by the artwork and controls. */
-.mumbai-pass .poster{border-radius:0;left:0;top:19%;width:100%;border-block:1px solid #d887612e}
+.mumbai-pass .poster{border-block:1px solid #d887612e}
 .mumbai-pass .poster:after{
   right:6%;background-color:var(--red);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fffaf1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19 19 5M6 5h13v13'/%3E%3C/svg%3E")
@@ -639,7 +641,6 @@ article .session-open svg{flex:none}
 .sound-print>img{display:block;width:100%;height:100%;object-fit:cover}
 .sound-print>span{position:absolute;left:7.5%;top:30%;font:700 9.25cqw/1 var(--display);letter-spacing:-.073em;color:var(--ink)}
 .sound-print b{color:var(--red);display:block}
-html:not(.running) .sound-print{border-radius:.8em}
 .mumbai-paper{--blue:var(--red);--trim:var(--paper);color:var(--ink)}
 .mumbai-paper .session-small img{filter:none}
 .frequency{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(112deg,#f7efe2,#fff6e7 48%,#ffe8d6)}
@@ -694,7 +695,6 @@ html:not(.running) .sound-print{border-radius:.8em}
 /* Goa — warm stock, green ink and the original Hacker House mark. */
 .goa-pass .face{background:linear-gradient(140deg,#fffdf3,#fff6de 70%,#f8ecd0);color:#073e2d}
 .goa-pass .kind{color:#ad321a}
-.goa-pass .poster{top:20.6%;left:3.9%;width:92.2%;border-radius:1.2cqw}
 .goa-pass .place{color:#174533}
 .goa-pass .line{border-color:#bfb8a1}
 .goa-paper{--blue:#9b3929;--trim:#f6efdf;color:#143e3c;background:radial-gradient(ellipse at 45% 9%,#fff9eb,#f3eddb 61%,#d9e3d0)}
