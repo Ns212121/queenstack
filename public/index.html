@@ -343,8 +343,8 @@ html:not(.running) .end-brand{opacity:1!important;visibility:visible!important;t
 .decal.deepmind a.lift,.decal.devcon a.lift{border-radius:100vmax}
 .session-hit:disabled{pointer-events:none}
 .fanned .ticket{pointer-events:auto}
-.gemini-pass .face .brand{font-size:3.88cqw}
-.gemini-pass .face .brand,.gemini-pass .kind{top:14.4%;translate:0 -50%}
+:is(.gemini-pass,.mumbai-pass) .face .brand{font-size:3.88cqw}
+:is(.gemini-pass,.mumbai-pass) :is(.face .brand,.kind){top:14.4%;translate:0 -50%}
 .gemini-pass .kind{width:30.6%}
 .gemini-pass .kind img{width:100%}
 .session-pass .poster:after{
@@ -654,18 +654,13 @@ article .session-open svg{flex:none}
 }
 /* Both multi-day tickets use a compact date. */
 .goa-pass .date,.mumbai-pass .date{font-size:12.9cqw;top:62.5%;letter-spacing:-.07em}
-/* A cream podcast pass with one red ink shared by the artwork and controls. */
+/* A cream Devcon pass with one red ink shared by the artwork and controls. */
 .mumbai-pass .poster{border-radius:0;left:0;top:19%;width:100%;border-block:1px solid #d887612e}
 .mumbai-pass .poster:after{
   right:6%;background-color:var(--red);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fffaf1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19 19 5M6 5h13v13'/%3E%3C/svg%3E")
 }
-.mumbai-pass .kind,.frequency-tag{display:flex;align-items:center;gap:.56em;color:var(--red)}
-.mumbai-pass .kind:before,.frequency-tag:before{
-  content:"";width:1.12em;height:1.15em;
-  background:linear-gradient(currentColor 0 0) left center/12% 28%,linear-gradient(currentColor 0 0) 25% center/12% 68%,linear-gradient(currentColor 0 0) center/12% 100%,linear-gradient(currentColor 0 0) 75% center/12% 55%,linear-gradient(currentColor 0 0) right center/12% 34%;
-  background-repeat:no-repeat
-}
+.mumbai-pass .kind,.frequency-tag{color:var(--red)}
 .sound-print{display:block;position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:5/3;overflow:hidden;background:linear-gradient(118deg,#fff1dd,#ffead9 65%,#ffe5d3);text-align:left}
 .sound-print>img{display:block;width:100%;height:100%;object-fit:cover}
 .sound-print>span{position:absolute;left:7.5%;top:30%;font:700 9.25cqw/1 var(--display);letter-spacing:-.073em;color:var(--ink)}
@@ -826,24 +821,24 @@ html.light-motion.running article.showing{animation:none}
         <button data-event="gemini" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Inside the session <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
       </article>
       <!-- https://devcon.org/en/past-events/ -->
-      <article id="mumbai" data-poster="mumbai" data-colour="#b91a0f" data-paper="#ffe3d4" data-type="Podcast">
+      <article id="mumbai" data-poster="mumbai" data-colour="#b91a0f" data-paper="#ffe3d4" data-type="International Event">
         <div class="where"><time datetime="2026-11-03">3</time>–<time datetime="2026-11-06">6 November</time><span>Mumbai, India</span></div>
         <h3>Devcon 8<br> Mumbai</h3>
         <p>Two weeks after Road to Devcon at GIFT City, Nikhil represented Queen’s in Mumbai and recorded <strong>Beyond Blockchain</strong> with Mati Gallardo and Rakshita Philip.</p>
-        <button data-event="mumbai" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Explore the podcast <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
+        <button data-event="mumbai" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Explore the event <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
       </article>
       <!-- https://devfest.gdggandhinagar.dev/ -->
-      <article id="devfest" data-poster="devfest" data-colour="#176944" data-paper="#fff1ce" data-type="Festival">
+      <article id="devfest" data-poster="devfest" data-colour="#176944" data-paper="#fff1ce" data-type="Fest">
         <div class="where"><time datetime="2026-11-01">1 November</time><span>Gandhinagar</span></div>
         <h3>DevFest<br> Gandhinagar</h3>
         <p>As campus ambassadors, we shared the DevFest programme with classmates at Queen’s, then headed to Gandhinagar to explore cloud computing and AI.</p>
-        <button data-event="devfest" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Inside the festival <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
+        <button data-event="devfest" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Inside the fest <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
       </article>
-      <article id="goa" data-poster="goa" data-colour="#994031" data-paper="#ffe3bf" data-type="Postcard">
+      <article id="goa" data-poster="goa" data-colour="#994031" data-paper="#ffe3bf" data-type="Hackathon">
         <div class="where"><time datetime="2026-10-27">27</time>–<time datetime="2026-10-31">31 October</time><span>Goa, India</span></div>
         <h3>Hacker House<br> Goa</h3>
         <p><strong>Nikhil Saraf</strong> spent five days in Goa representing Queen’s University Belfast, GIFT City at Hacker House.</p>
-        <button data-event="goa" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Open the postcard <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
+        <button data-event="goa" class="session-open" type="button" aria-haspopup="dialog" aria-controls="gemini-session">Inside the hackathon <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
       </article>
       <!-- https://luma.com/ohro8cpp -->
       <article id="devcon" data-poster="devcon" data-colour="#513198" data-paper="#ebe6ff" data-type="Onchain Gujju">
@@ -1051,12 +1046,12 @@ html.light-motion.running article.showing{animation:none}
     </section>
     <div class="session-bottom"><button type="button" class="session-return"><span aria-hidden="true">←</span> Back to Queenstack</button><img src="assets/bars.svg" alt=""></div>
   </div>
-  <div class="session-paper mumbai-paper" hidden tabindex="0" role="region" aria-label="Devcon 8 Mumbai podcast">
+  <div class="session-paper mumbai-paper" hidden tabindex="0" role="region" aria-label="Devcon 8 Mumbai international event">
     <header class="frequency">
       <div class="session-small"><img src="assets/queenstack-mark.svg" alt="">Queenstack Community</div>
       <img class="frequency-art" src="assets/mumbai.svg?v=ivory" width="800" height="480" alt="" fetchpriority="low">
       <div class="session-heading">
-        <div class="frequency-tag">Podcast</div>
+        <div class="frequency-tag">International Event</div>
         <h2 id="mumbai-title">Devcon 8<br><span>Mumbai</span></h2>
         <p><time datetime="2026-11-03">3</time>–<time datetime="2026-11-06">6 November 2026</time><br>Jio World Centre, Mumbai</p>
       </div>
@@ -1095,7 +1090,7 @@ html.light-motion.running article.showing{animation:none}
       <div class="session-small"><img src="assets/queenstack-mark.svg" alt="">Queenstack Community</div>
       <div class="dispatch-wrap">
         <div class="session-heading">
-          <div class="dispatch-type">Festival · <time datetime="2026-11-01">1 November 2026</time></div>
+          <div class="dispatch-type">Fest · <time datetime="2026-11-01">1 November 2026</time></div>
           <h2 id="devfest-title">DevFest<br>Gandhinagar</h2>
           <p>Helipad Exhibition Centre, Gandhinagar</p>
         </div>
@@ -1105,7 +1100,7 @@ html.light-motion.running article.showing{animation:none}
     <section class="session-program" aria-labelledby="devfest-detail">
       <div class="session-question">
         <h3 id="devfest-detail">From campus to DevFest</h3>
-        <a href="https://devfest.gdggandhinagar.dev/" target="_blank" rel="noopener noreferrer">Festival website</a>
+        <a href="https://devfest.gdggandhinagar.dev/" target="_blank" rel="noopener noreferrer">DevFest website</a>
       </div>
       <div class="dispatch-story">
         <h4>Campus ambassadors</h4>
@@ -1165,7 +1160,7 @@ html.light-motion.running article.showing{animation:none}
     </section>
     <div class="session-bottom"><button type="button" class="session-return"><span aria-hidden="true">←</span> Back to Queenstack</button><img src="assets/bars.svg" alt=""></div>
   </div>
-  <div class="session-paper goa-paper" hidden tabindex="0" role="region" aria-label="Hacker House Goa postcard">
+  <div class="session-paper goa-paper" hidden tabindex="0" role="region" aria-label="Hacker House Goa hackathon">
     <div class="session-small"><img src="assets/queenstack-mark.svg" alt="">Queenstack Community</div>
     <section class="coast">
       <figure class="postcard">
@@ -1184,7 +1179,7 @@ html.light-motion.running article.showing{animation:none}
           </svg>
         </span></h2>
         <figcaption>
-          <p><strong>Goa, India</strong><time datetime="2026-10-27">27</time>–<time datetime="2026-10-31">31 October 2026</time></p>
+          <p><strong>Hackathon · Goa, India</strong><time datetime="2026-10-27">27</time>–<time datetime="2026-10-31">31 October 2026</time></p>
           <p><a href="https://www.linkedin.com/in/nikhil-saraf-70984b200/" target="_blank" rel="noopener noreferrer" aria-label="Nikhil Saraf on LinkedIn (opens in a new tab)">Nikhil Saraf</a>Representing Queen’s University Belfast, GIFT City</p>
         </figcaption>
       </figure>
